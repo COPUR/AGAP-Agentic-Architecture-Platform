@@ -1,7 +1,7 @@
 # AGAP – Enterprise Grade Agentic Architecture Platform
 
 **AGAP is a TOGAF-to-DORA, AI-driven, product-driven lifecycle platform with autonomy across implementation, production roll-out and maintenance.**
-Architecture decisions (TOGAF ADM) become a product backlog, features are built as reversible increments with checkpoints, promoted through Integration → Staging → Production behind human approvals, run and observed with OpenTelemetry, maintained with bounded autonomy (self-healing, dependency updates, drift remediation), and fed back into ADM Phase H. Delivery is measured by the DORA four keys plus reliability; the platform provides controls and evidence for EU DORA (Regulation (EU) 2022/2554) obligations.
+Architecture decisions (TOGAF ADM) become a product backlog, features are built as reversible increments with checkpoints, promoted through Test → Staging → Pilot Prod → common Prod behind human approvals, run and observed with OpenTelemetry, maintained with bounded autonomy (self-healing, dependency updates, drift remediation), and fed back into ADM Phase H. Delivery is measured by the DORA four keys plus reliability; the platform provides controls and evidence for EU DORA (Regulation (EU) 2022/2554) obligations.
 
 > Status: **Draft MVP – architecture pack.** No runnable code yet; MVP-0 (sandboxed PoC) is next. Every number in these documents is a *target* unless marked measured.
 
@@ -13,10 +13,22 @@ Architecture decisions (TOGAF ADM) become a product backlog, features are built 
 | `docs/architecture/redbank-parity-matrix.md` | Feature parity with the Red Bank Agentive Framework (79 capabilities → AGAP requirements and MVPs) |
 | `docs/mvp/AGAP-MVP-analysis.md` | MVP ladder, feature sets (MoSCoW), PoC vs PoT, risks, SLAs/SLOs, DORA targets, NFRs, compliance mapping |
 | `docs/mvp/repo-bootstrap-plan.md` | Monorepo layout and milestone plan |
-| `docs/adr/` | ADR-AGAP-001..007 (Temporal, Kafka backbone, HITL model, model providers, repo/stack, EA interoperability, BPM/CMDB T-1) |
+| `docs/adr/` | ADR-AGAP-001..014 (Temporal, Kafka backbone, HITL model, model providers, repo/stack, EA interoperability, BPM/CMDB T-1, questionnaire engine, orchestrator hierarchy and memory, discovery and reuse, CMMI L4 measurement, exception catalogue, environment ladder and Pilot Prod, product dashboard) |
 | `docs/analysis/redbank-deep-dive.md` | Analysis of the Red Bank framework (Kafka, Slack, Temporal, API-driven agents, HITL, recover) |
-| `docs/deck/deck-outline.md` | Slide-by-slide outline for the presentation |
-| `tests/journeys/features/` | User-level Gherkin journeys AGAP-J1..J14 (draft, not yet locked) |
+| `docs/deck/deck-outline.md` | User-journey deck outline for executives and product owners (18 slides + technical appendix) |
+| `tests/journeys/features/` | User-level Gherkin journeys AGAP-J1..J22, 47 scenarios (draft, not yet locked) |
+
+## The user journey
+
+1. **PRE-SEAT questionnaire**: project, implementation, data (new or migration); follow-up questions on rates and SLAs generated from dependencies and impact.
+2. **BDAT questionnaire**: business, data, application and technology design from scratch.
+3. **Product definition**: vision, use cases, in-house customers, provided endpoints (AGAP recommends), consumed endpoints, API key strategy, third parties.
+4. **Discovery & reuse**: read-only scan of git repositories, CMDB, process and API repositories, so nothing is built twice.
+5. **Design → build** with AI agent squads under a chief orchestrator per product (sub-orchestrators for subproducts share its memory).
+6. **Rollout**: Test → Staging → Pilot Prod → common Prod, with destinations and rollout strategies chosen in the dashboard.
+7. **Maintain** with an exception catalogue, checkpoint rollback and EU DORA obligations managed quantitatively at CMMI Level 4.
+
+One dashboard holds the inputs, the live AI-driven SDLC monitor and all delivery settings (environments, rollout, DORA metrics, phase events, feature sets, release dates and costs).
 
 ## Key ideas
 

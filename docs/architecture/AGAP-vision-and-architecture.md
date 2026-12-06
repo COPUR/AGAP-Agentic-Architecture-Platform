@@ -4,7 +4,7 @@ Vision and architecture, Draft v0.1 (EL-33, 6 Dec 2026, Engineering Lead for Ali
 
 ## Index
 
-0. North star: TOGAF-to-DORA lifecycle, ADM mapping, closed loop (§0) · 1. Context and goals (§1) · 2. Capability map (§2) · 3. C4 context (§3) · 4. C4 containers (§4) · 5. Choreography + Temporal, per-feature checkpoints, HITL rollback (§5) · 6. Input pipelines (§6) · 7. Outputs (§7) · 8. Environment promotion (§8) · 9. CoE telemetry, EA traceability, CDC, CMDB (§9) · 10. Developer portal registrar (§10) · 11. Reporting (§11) · 12. Configuration model (§12) · 13. Technology choices with versions (§13) · 14. Security and compliance architecture (§14) · 15. Reuse from Red Bank (§15) · 16. EA tool connector layer (§16) · 17. BPM repositories and CMDB T-1 ingestion (§17)
+0. North star: TOGAF-to-DORA lifecycle, ADM mapping, closed loop (§0) · 1. Context and goals (§1) · 2. Capability map (§2) · 3. C4 context (§3) · 4. C4 containers (§4) · 5. Choreography + Temporal, per-feature checkpoints, HITL rollback (§5) · 6. Input pipelines (§6) · 7. Outputs (§7) · 8. Environment promotion (§8) · 9. CoE telemetry, EA traceability, CDC, CMDB (§9) · 10. Developer portal registrar (§10) · 11. Reporting (§11) · 12. Configuration model (§12) · 13. Technology choices with versions (§13) · 14. Security and compliance architecture (§14) · 15. Reuse from Red Bank (§15) · 16. EA tool connector layer (§16) · 17. BPM repositories and CMDB T-1 ingestion (§17) · 18. Product lifecycle & user journey: PRE-SEAT, BDAT, product definition, discovery & reuse, environments, dashboard, exception catalogue, orchestrator hierarchy, CMMI L4 quantitative management (§18)
 
 ## 0. North star (Ali, 6 Dec 2026 18:26)
 
@@ -18,7 +18,7 @@ flowchart LR
   BCD --> EF[E Opportunities and Solutions / F Migration Planning<br/>work packages, roadmap, ADRs]
   EF -->|HITL: ARB approves roadmap| BL[Product backlog<br/>Kaneo epics and cards, Gherkin features]
   BL --> BUILD[Build<br/>Feature_Increment: design, scaffold, tests, checkpoint]
-  BUILD -->|HITL by exception level| INT[Integration]
+  BUILD -->|HITL by exception level| INT[Test]
   INT -->|HITL 1 approver| STG[Staging]
   STG -->|HITL quorum 2 + change record| PRD[Production<br/>canary, SLO probes]
   PRD --> RUN[Run and observe<br/>OTel, SLOs, DORA four keys + reliability, EU DORA incidents]
@@ -59,7 +59,7 @@ DORA four keys (deployment frequency, lead time for changes, change failure rate
 
 **Problem.** Regulated enterprises (banks, payment institutions, energy/IoT operators) want AI agents to turn business intent into running, governed software, but cannot accept non-deterministic changes reaching production without evidence, traceability and a human sign-off, and must be able to *undo* a feature cleanly.
 
-**AGAP** is a platform that takes four input sets (business Gherkin + domain knowledge + Figma; API/DB/IaC estate insights; SLA/DORA expectations; regulatory skill packs) and produces governed outputs (sandboxed PoC, PoC/PoT, promoted releases through Integration → Staging → Production behind HITL, CoE telemetry and EA traceability, developer portal registration, reports). Every feature is an **increment with a checkpoint**; every increment can be **added or removed** and **rolled back after HITL approval**.
+**AGAP** is a platform that takes four input sets (business Gherkin + domain knowledge + Figma; API/DB/IaC estate insights; SLA/DORA expectations; regulatory skill packs) and produces governed outputs (sandboxed PoC, PoC/PoT, promoted releases through Test → Staging → Pilot Prod → common Prod behind HITL, CoE telemetry and EA traceability, developer portal registration, reports). Every feature is an **increment with a checkpoint**; every increment can be **added or removed** and **rolled back after HITL approval**.
 
 **Goals (measurable).**
 
@@ -84,7 +84,7 @@ DORA four keys (deployment frequency, lead time for changes, change failure rate
 | C5 Agentic design & build | Domain agents, design proposal (Deterministic Sandwich), stack profiles, scaffold generation, test generation, PR creation | 0 |
 | C6 Orchestration & choreography | Temporal workflows, feature increments, checkpoints, sagas/compensation, Kafka event choreography, outbox/CDC | 0 |
 | C7 Human oversight | Approval queue (console, Slack, Teams), quorum, TTL/escalation, evidence packs, rollback approvals, kill switch | 0 / 2 |
-| C8 Environment governance | Sandbox, Integration, Staging, Production promotion; GitOps; drift detection | 0 / 1 / 2 |
+| C8 Environment governance | Sandbox, Test, Staging, Pilot Prod, common Prod promotion; GitOps; drift detection | 0 / 1 / 2 |
 | C9 Telemetry & CoE | OpenTelemetry traces/metrics/logs, FinOps (token cost), agent quality, SLO burn | 1 / 3 |
 | C10 EA traceability | Traceability graph, ArchiMate export, CMDB sync, CDC feeds | 2 |
 | C11 Developer portal | Backstage catalog registrar, TechDocs, scaffolder templates, API docs | 1 |
@@ -94,6 +94,13 @@ DORA four keys (deployment frequency, lead time for changes, change failure rate
 | C15 BPM + CMDB T-1 ingestion | Daily snapshot + CDC delta, reconciliation vs EA and runtime, data quality, lineage, BPM → choreography (§17) | 2 |
 | C16 TOGAF ADM lifecycle | ADM phase workflows, Requirements Management graph, Phase H feedback from run/maintenance (§0) | 2 / 4 |
 | C17 Maintenance autonomy | Self-healing, dependency updates, drift remediation bounded by exception level (§0.4) | 3 / 4 |
+| C18 Guided onboarding | PRE-SEAT questionnaire, dependency/impact-driven questions (rate, SLA, migration), BDAT questionnaire, Product Charter (§18.2) | 0 (PRE-SEAT v0) / 1 |
+| C19 Product definition | Vision, use cases, in-house customers, provided endpoints with recommendations, consumed endpoints, API key strategy, 3P register (§18.3) | 1 |
+| C20 Discovery & reuse | Git, API registry, CMDB, BPM, EA discovery; reuse score; cost avoided (§18.4) | 2 |
+| C21 Product dashboard | Inputs, AI-SDLC monitor, environments/destinations, rollout, DORA targets, phase events, feature sets, releases and costs (§18.5) | 1 / 2 / 3 |
+| C22 Exception catalogue | Per-product exception list, automatic checkpoint rollback with best-effort salvage (§18.7) | 1 |
+| C23 Orchestrator hierarchy | Chief + sub-orchestrators per subproduct, tiered shared memory, per-orchestrator model policy (§18.8) | 2 |
+| C24 Quantitative management (CMMI L4) | Process performance baselines, XmR control limits, special-cause → CAPA, EU DORA obligation measures (§18.9) | 3 / 4 |
 
 ## 3. C4 – System context
 
@@ -191,7 +198,7 @@ Rel(eac, pg, "Canonical graph, lineage")
 | Workflow | Purpose | Key mechanics |
 |---|---|---|
 | `Feature_Increment` (per feature, per product) | Add or remove one feature: design → policy pre-check → HITL design review (risk-based) → build/scaffold → tests (journey + regression) → checkpoint | Activities are idempotent with deterministic ids; each forward step registers its **compensation** on a saga stack held in workflow state; ends by writing a checkpoint |
-| `Promote_Environment` (per release, per env) | Move a checkpoint Integration → Staging → Production | OPA gate → HITL Update (quorum per env) → GitOps PR merge/ArgoCD sync → smoke + SLO probe → mark promoted; on probe failure auto-proposes rollback |
+| `Promote_Environment` (per release, per env) | Move a checkpoint Test → Staging → Pilot Prod → common Prod | OPA gate → HITL Update (quorum per env) → GitOps PR merge/ArgoCD sync → smoke + SLO probe → mark promoted; on probe failure auto-proposes rollback |
 | `Rollback_To_Checkpoint` | Restore product to checkpoint *k* in env *e* | Computes the diff between current and target checkpoint (features to remove/restore), **requires HITL approval** (Update), then runs compensations in reverse order: flag off → traffic shift back → GitOps revert to target SHAs/digests → DB: forward-fix "down" migration or expand/contract switch (never destructive drops without a second approval) → IaC revert to state version → CMDB/portal update → evidence |
 | `Product_Release` (parent) | Groups several Feature_Increment children into a release candidate | Child workflows; `ParentClosePolicy=ABANDON` not allowed; children signal completion |
 | `Approval_Escalation` (timer) | SLA on approvals | Durable timers; escalate to deputy after TTL; auto-reject on expiry (never auto-approve) |
@@ -227,7 +234,7 @@ AP->>T: Update approve (verified evidence)
 T->>AG: build + tests (journey, regression)
 T->>T: write checkpoint C7 (parent C6) + outbox
 T-->>K: agap.increment.checkpointed (via outbox)
-Note over T,G: Promote_Environment C7 → Integration → Staging (HITL each)
+Note over T,G: Promote_Environment C7 → Test → Staging (HITL each)
 AP->>GW: request rollback Staging to C6
 GW->>T: start Rollback_To_Checkpoint(Staging, C6)
 T-->>AP: approval request (diff C7→C6, blast radius)
@@ -264,19 +271,20 @@ Skill pack format (`skillpack.yaml`): `id, jurisdiction, instrument (e.g. EU 202
 |---|---|---|---|
 | 1 | Sandboxed PoC | `Feature_Increment` in the **sandbox** lineage: ephemeral namespace or docker compose, synthetic data only, network egress denied, local model | Exception level decides HITL; no prod data ever |
 | 2 | PoC and PoT | PoC = business journey proven in sandbox (journey test green). PoT = technical spike workflow with a falsifiable hypothesis, locked grader and keep-or-revert rounds (e.g. "Temporal compensation reverts a Helm release in < 5 min") | PoT result recorded as ADR |
-| 3 | Integration / Staging / Production | `Promote_Environment` per env, each behind OPA + HITL Update; Prod needs quorum 2 and change record in ITSM | §8 |
+| 3 | Test / Staging / Pilot Prod / common Prod | `Promote_Environment` per env, each behind OPA + HITL Update; Prod needs quorum 2 and change record in ITSM | §8 |
 | 4 | CoE telemetry, EA traceability, CDC, CMDB | OTel everywhere; traceability graph; Debezium CDC; CMDB adapter | §9 |
 | 5 | Developer portal registrar | Backstage entity provider registers Components/APIs/Resources/Systems/Domains + TechDocs | §10 |
 | 6 | Reporting | Scheduled + on-demand reports from the graph and metrics | §11 |
 
-## 8. Environment promotion (Integration → Staging → Production)
+## 8. Environment promotion (Test → Staging → Pilot Prod → common Prod)
 
 | Env | Purpose | Data | Gate (OPA) | HITL | Deploy |
 |---|---|---|---|---|---|
 | Sandbox | PoC, agent experiments | synthetic | none beyond guardrails | by exception level | compose / ephemeral ns |
-| Integration | contract + journey tests with real dependencies (stubs where needed) | synthetic + masked | CI green, coverage ≥ 85%, gitleaks clean, SBOM, journey green | 1 approver (tech lead) | GitOps PR auto-merge after approval |
+| Test | contract + journey tests with real dependencies (stubs where needed) | synthetic + masked | CI green, coverage ≥ 85%, gitleaks clean, SBOM, journey green | 1 approver (tech lead) | GitOps PR auto-merge after approval |
 | Staging | prod-like, performance + resilience, DR rehearsal | masked prod-like | + SLO probes pass, perf budget, OPA regulatory controls, pen-test findings ≤ medium | quorum 2 (architect + risk) | ArgoCD sync window |
-| Production | live | real | + change record approved, freeze calendar, error budget not exhausted | quorum 2 (change manager + service owner), approver ≠ author | progressive delivery (Argo Rollouts canary 10/50/100) with auto-abort |
+| Pilot Prod | live, limited cohort (pilot customers, one region or a traffic slice 1–10%) | real | + change record approved, freeze calendar, error budget not exhausted, pilot cohort defined | quorum 2 (change manager + service owner), approver ≠ author | Argo Rollouts canary/blue-green to the pilot cohort; SLO burn auto-abort → rollback proposal |
+| Common Prod | live, all customers | real | + pilot exit criteria met (pilot duration, SLOs, zero Sev-1/2, DORA CFR within control limits) | quorum 2 (change manager + product owner) | progressive (10/50/100) with auto-abort; rollout strategy chosen per product in the dashboard |
 
 Each promotion writes `agap.release.promoted` and links checkpoint, approvals, evidence pack, change record and CMDB CI.
 
@@ -308,7 +316,7 @@ modelProvider:
   local: { engine: vllm, baseUrl: ${LOCAL_LLM_URL}, models: { slm: ${MODEL_SLM}, llm: ${MODEL_LLM}, guard: ${MODEL_GUARD}, embed: ${MODEL_EMBED} } }   # model ids pinned per tenant, never hardcoded
   cloud: { vendor: none, allowedDataClasses: [public, internal], residency: [ae, eu], escalateOnlyAfterLocalRetries: true }
 techStack: java25-springboot42   # profile id; see table below
-environments: [sandbox, integration, staging, production]
+environments: [sandbox, test, staging, pilot-prod, prod]   # destinations configurable from the dashboard (§18.6)
 domains:
   payments:
     fineTuneLevel: 6
@@ -460,3 +468,143 @@ Exact type names differ per tenant configuration; each plugin's `metamodelMap()`
 **BPM → choreography.** `Ingest_BPM_Repository` maps a BPMN process to an AGAP choreography proposal: pools/lanes → bounded contexts/actors, message flows → Kafka CloudEvents (AsyncAPI 3.0 spec generated), service/user tasks → agent activities or HITL tasks, exclusive/parallel gateways → Temporal decision/fan-out, timer/boundary events → Temporal timers/compensation handlers, compensation events → saga steps. The proposal (AsyncAPI + Temporal workflow skeleton + Gherkin scenarios per path) goes to HITL review before any code is generated; once approved it feeds `Feature_Increment`.
 
 **T-1 SLA** (also in MVP analysis §6): snapshot for business date D-1 available and reconciled by **06:00 tenant local time** (e.g. 06:00 Dubai) on day D on ≥ 99% of days per month; staleness alert when the current snapshot is older than **26 h** or not landed by **06:30**; CDC delta lag p95 < 15 min where supported; drift report published by 07:00.
+
+## 18. Product lifecycle & user journey (Ali, 6 Dec 2026 19:45)
+
+**What AGAP is, in one sentence.** AGAP = the Red Bank agentive architecture platform **plus** the delivery operating model that runs it: chief orchestrator agents per product, squads of specialist agents (Business, Data, Application, Technology, CI/CD-DevSecOps), a traceable backlog, file-based orders and ratchet gates (journey test first, keep-or-revert). It takes one product from an empty page to running software in **Test → Staging → Pilot Prod → common Prod**, then maintains it and keeps it at **EU DORA compliance with CMMI Level 4 (Quantitatively Managed)** process maturity.
+
+### 18.1 The journey a user sees
+
+```mermaid
+flowchart LR
+  P[1 PRE-SEAT questionnaire] --> B[2 BDAT questionnaire]
+  B --> V[3 Product definition: vision, use cases, customers, endpoints, API keys, 3P]
+  V --> D[4 Discovery & reuse: git, CMDB, BPM, API registry]
+  D --> DS[5 Design: ADM B-D, ADRs, choreography]
+  DS --> BL[6 Build: increments + checkpoints]
+  BL --> T[7 Test]
+  T --> S[8 Staging]
+  S --> PP[9 Pilot Prod]
+  PP --> CP[10 common Prod]
+  CP --> M[11 Maintain: SLOs, CMMI L4 control, exceptions]
+  M -->|change request, Phase H| V
+  subgraph Dashboard
+    direction TB
+    IN[Input sets 1-4] --- MON[AI-SDLC monitor] --- CFG[Environments, rollout, releases, costs]
+  end
+  Dashboard -.-> P
+  Dashboard -.-> M
+```
+
+| Step | What the user does | What AGAP does | Output (artefact) | Gate | TOGAF ADM |
+|---|---|---|---|---|---|
+| 1 PRE-SEAT | Answers a short questionnaire: project type (new build or migration), domain, data (new / migrate from X, volume, classification), dependencies, deadlines, budget | Generates follow-up questions from the answers and the dependency/impact graph (e.g. a consumed core-banking API → "expected peak TPS? latency SLO? batch window?") | **Product Charter v1** (versioned answers + derived SLA/throughput targets + risk class) | Mandatory questions answered; charter approved by product owner | Preliminary, A |
+| 2 BDAT | Answers the Business, Data, Application, Technology questionnaire (capabilities, entities and retention, components and integrations, hosting and stack profile) | Pre-fills from discovery and the charter; flags gaps and conflicts | **BDAT baseline + target draft** (ArchiMate model) | Architect review | B, C, D |
+| 3 Product definition | States vision, use cases, in-house customers, provided endpoints, consumed endpoints, API key management strategy, third-party (3P) integrations | Recommends endpoints learned from use cases, discovered APIs and approved patterns; checks key strategy against policy | **Product Definition** (OpenAPI/AsyncAPI drafts, key-management policy, 3P register entries for EU DORA Art. 28) | Product owner + security approval | A, B, Requirements Mgmt |
+| 4 Discovery & reuse | Connects git hosts, CMDB, BPM and API registries (read-only) | Finds existing services, APIs, processes and components that already meet a requirement; scores reuse vs build with cost | **Reuse report** (candidates, fit score, cost avoided, decision) | User accepts/rejects each candidate; reason recorded | E (opportunities) |
+| 5 Design | Reviews proposals | Produces ADRs, choreography (AsyncAPI + Temporal skeleton), BDAT target, migration plan | ADRs, migration/transition plan, Kaneo-style backlog of feature increments | HITL per exception level | E, F |
+| 6 Build | Watches the SDLC monitor; approves increments | Squads build each feature as an increment: test first, then code, then checkpoint | Code, tests, checkpoints, evidence | Journey green + guardrails 100% | G |
+| 7–10 Rollout | Picks destinations and rollout strategy; approves promotions | `Promote_Environment` through Test, Staging, Pilot Prod, common Prod (§8) | Releases, change records, DORA events | OPA + HITL per environment | G |
+| 11 Maintain | Sets SLOs, budgets, exception levels; reviews monthly control charts | Observes, self-heals within the exception band, updates dependencies, keeps DORA metrics in control (§18.9) | Incident records, CAPA cards, Phase H change requests | Exception catalogue rules (§18.7) | H |
+
+### 18.2 PRE-SEAT and BDAT questionnaire engine (ADR-AGAP-008)
+
+- Questions are **declarative**: a versioned question graph (`questionnaires/*.yaml`, validated by JSON Schema). Each question has an id, type (choice, number with unit, text, file, endpoint picker), `when` conditions on earlier answers, the artefact field it fills, and whether it is mandatory for a gate.
+- **Dependency and impact generation.** Each answer can add nodes to the product's dependency graph (consumed system, data source, 3P). Rules attach follow-up templates to node types: a consumed synchronous API asks for peak and average rate (TPS), latency p95, availability and error budget; a migration asks for source volume, cut-over window, reconciliation tolerance and rollback plan; a regulated data class asks for residency and retention. The impact analysis walks the graph (who calls whom, shared data) and asks the questions whose answers change an SLA, a capacity number or a risk class. An LLM may **suggest** extra questions (grounded on skill packs, cited) but never removes a rule-driven one.
+- Answers become the **Product Charter** (semantic-versioned, every change an increment with history). Derived numbers (target TPS with headroom, SLOs, RPO/RTO, CMMI L4 quantitative objectives) are shown back to the user in plain language for confirmation.
+- Save-and-resume, progress indicator, "I don't know yet" allowed for non-gating questions (creates an open item on the backlog), every question has a "why we ask" line.
+
+### 18.3 Product definition: vision, endpoints, API keys, 3P
+
+- **Provided endpoints**: the user lists them or accepts recommendations. Recommender sources: use-case verbs and entities (BDAT data model), discovered APIs in the estate (avoid duplicates), approved API patterns (pagination, idempotency keys, problem+json errors). Output: OpenAPI 3.1 / AsyncAPI 3.0 drafts linted by Spectral.
+- **Consumed endpoints**: picked from the discovered API registry or entered; each one gets a dependency node, a contract test stub and SLA questions (§18.2).
+- **API key management strategy** (choice, enforced by OPA): OAuth 2.1 client credentials via Keycloak (default), mTLS + workload identity, or managed API keys in a gateway; secrets only in a vault (OpenBao/HashiCorp Vault/cloud KMS), rotation period (default 90 days), per-environment separation, no key ever in git (gitleaks gate). Plaintext keys in config are rejected by policy.
+- **3P integrations**: each becomes an ICT third-party entry (provider, service, criticality, data shared, exit plan) feeding the EU DORA register of information (Art. 28).
+
+### 18.4 Discovery and reuse before build (ADR-AGAP-010)
+
+| Source | Connector (read-only) | What it finds | MVP |
+|---|---|---|---|
+| Git hosts | GitHub, GitLab, Bitbucket, Azure DevOps (REST + shallow clone into an ephemeral sandbox) | services, languages, build files, OpenAPI/AsyncAPI files, Dockerfiles, IaC, test coverage, licences | 2 |
+| API registries | Backstage catalog, Apicurio Registry, gateway catalogs (Kong, Apigee, Azure APIM, AWS API Gateway), SwaggerHub/Postman | published APIs, versions, owners, consumers | 2 |
+| CMDB | ServiceNow, BMC Helix, iTop (§17, T-1) | CIs, relationships, environments, owners | 2 |
+| BPM / process repositories | ARIS, Signavio, Camunda, Bizagi (§17) | processes, tasks, events that already exist | 2 |
+| EA tools | §16 connectors | capabilities, applications, interfaces | 2 |
+
+**Reuse score** per requirement = functional fit (embedding + rule match on capability, entity and operation) × non-functional fit (SLA, data class, residency) × health (owner exists, recent commits, coverage, CVEs) − integration cost. Cost avoided = estimated build points × team rate − integration points × rate (rates from the dashboard). Candidates above threshold are shown first; the user decides; "build anyway" needs a reason (recorded as an ADR line). Discovery never writes to the source systems and stores only metadata, not source code, outside the ephemeral sandbox.
+
+### 18.5 The dashboard (one console for the user)
+
+| Area | What the user can do |
+|---|---|
+| **Inputs** | Upload or connect the four input sets (Set 1 business Gherkin + domain knowledge + Figma; Set 2 API/DB/IaC estate; Set 3 SLA/DORA expectations; Set 4 regulatory skill packs), see validation status per file (parsed, linted, gaps) |
+| **AI-SDLC monitor** | Live view per product: lifecycle step, ADM phase, active orchestrators and agents, current increment, journeys green/red, checkpoints timeline, approvals waiting, model cost so far, exceptions raised and what was rolled back |
+| **Environments & destinations** | Choose destinations for Test, Staging, Pilot Prod, common Prod (Kubernetes cluster/namespace via GitOps repo, cloud account via OpenTofu workspace, on-prem target); one destination per environment |
+| **Rollout strategy** | Per environment: all-at-once (non-prod), blue-green, canary steps (e.g. 5/25/50/100), pilot cohort definition (customer list, region or traffic %), auto-abort rules |
+| **EU DORA metrics** | Targets for the DORA four keys + reliability, quantitative objectives and control limits (§18.9), incident classification thresholds |
+| **Phase events** | Subscribe to lifecycle events (phase started/finished, gate waiting, exception, rollback, release) via console, email, Slack or Teams |
+| **Feature sets** | Add or remove expected feature sets; removal of a delivered feature becomes a HITL rollback/removal increment (§5) |
+| **Releases & costs** | Release calendar (dates, freeze windows), budget per release and per month (model tokens, compute, people-time estimate), forecast vs actual; a release that would exceed its budget asks for approval |
+
+Built API-first (every action is a public API call; the console is one client), WCAG 2.2 AA, plain-language labels, every screen answers "what is happening, what do you need from me, what happens next".
+
+### 18.6 Environments and destinations
+
+Sandbox (internal) → **Test** → **Staging** → **Pilot Prod** → **common Prod** (gates in §8). Pilot Prod is a production deployment exposed to a limited cohort; by default it is the same production estate with cohort routing (feature flags + rollout), optionally a separate pilot cluster/tenant. Exit criteria for Pilot → common Prod are set in the dashboard (minimum duration, SLOs met, zero Sev-1/2, CFR within control limits).
+
+### 18.7 Exception catalogue and checkpoint rollback (ADR-AGAP-012)
+
+Each product gets an **exception catalogue** (shown in the dashboard, extendable): id, description, detection (signal), severity, the exception-handling level at or above which AGAP may act alone, action, and compensation.
+
+| Id | Exception | Detected by | Default action |
+|---|---|---|---|
+| EX-01 | Journey or contract test fails after an increment | CI / workflow activity | Auto-rollback to last green checkpoint in Sandbox/Test; keep the failing diff as a draft branch (best effort kept) |
+| EX-02 | Policy gate denies (coverage, secrets, SBOM, licence) | OPA | Stop promotion; open fix increment |
+| EX-03 | Model output invalid after bounded retries | cognitive core | Fall back tier → HITL |
+| EX-04 | Dependency unavailable / rate-limited | circuit breaker | Retry with backoff, then pause workflow |
+| EX-05 | Approval timeout | Temporal timer | Treat as reject, escalate |
+| EX-06 | SLO burn in Pilot/common Prod | Prometheus burn-rate alert | Auto-abort rollout; propose rollback (HITL in prod) |
+| EX-07 | Data migration reconciliation mismatch above tolerance | reconcile activity | Halt cut-over; roll back to pre-migration checkpoint |
+| EX-08 | Budget overrun forecast | cost ledger | Pause non-essential work; ask approval |
+| EX-09 | Drift between CMDB/EA and runtime | §17 reconcile | Open drift card; remediate in non-prod by level |
+| EX-10 | Security finding ≥ high | scanners | Block promotion; hotfix increment |
+
+**Rollback semantics.** Every pipeline step runs inside a Temporal workflow with a saga stack and checkpoint (§5). On an exception the workflow compensates in reverse order to the **last good checkpoint**, keeps completed, still-valid work (artefacts, test results, drafts) as "best-effort salvage" linked to the exception record, and resumes from that checkpoint after the fix. In Sandbox/Test it acts automatically when the product's exception level allows; Staging and above need HITL (hard floor for production).
+
+### 18.8 Orchestrator hierarchy and shared memory (ADR-AGAP-009)
+
+- One **chief orchestrator** per product (a Temporal parent workflow + an agent identity). It owns the Product Charter, backlog, ratchet and gates.
+- **Sub-orchestrators** can be added for subprojects or subproducts (e.g. "payments-notifications"); each is a child workflow on its own task queue with its own squad, budget and exception level ≤ the chief's.
+- **Memory tiers:** (1) product memory — charter, decisions/ADRs, glossary, approved patterns: written by the chief, read by all children; (2) sub-orchestrator working memory — private; (3) episodic log — every prompt/decision with pillar metadata for audit. Children propose additions to product memory; the chief (or a human by level) promotes them. Stored in PostgreSQL + pgvector with row-level security per product.
+- **Models per orchestrator:** each orchestrator selects internal (local vLLM/Ollama) or cloud providers through the same policy (ADR-AGAP-004): restricted data stays local; cloud only for allowed data classes and residencies.
+- Prompts are cache-shaped: stable prefix (rules + product memory digest) first, task-specific part last, so vendor prompt caching and chunking work.
+
+### 18.9 EU DORA at CMMI Level 4: quantitative management (ADR-AGAP-011)
+
+CMMI Level 4 ("Quantitatively Managed") means the process is managed with **quantitative objectives, process performance baselines (PPBs) and statistical control**, not just defined. EU DORA (Regulation (EU) 2022/2554) does not prescribe CMMI; AGAP uses CMMI L4 as the maturity yardstick for how well the DORA obligations are run. Mapping:
+
+| EU DORA obligation | Process AGAP runs | Measures (baseline + control) | Quantitative objective (default, editable) |
+|---|---|---|---|
+| ICT risk management framework (Art. 5–6) | Risk-classified Product Charter, OPA controls, change governance | % changes with complete evidence; control-gate pass rate | 100% evidence; gate pass rate within control limits |
+| Identification (Art. 8) | Discovery + CMDB T-1 reconcile | asset inventory completeness; drift count per week | ≥ 99% CIs reconciled; drift within limits |
+| Protection & prevention (Art. 9) | Secret/key policy, scanning, least privilege | vulnerable dependency age (days); secrets findings | critical CVE fix ≤ 7 days |
+| Detection (Art. 10) | OTel + SLO burn alerts | mean time to detect | MTTD ≤ 5 min (p90) |
+| Response & recovery, backup (Art. 11–12) | Checkpoint rollback, DR drills | failed-deployment recovery time; rollback time; RPO/RTO drill results | recovery < 1 h; rollback < 15 min |
+| Learning & evolving (Art. 13) | Post-incident review → Phase H → CAPA card | % incidents with CAPA closed in 30 days | ≥ 90% |
+| Incident management, classification, reporting (Art. 17–19) | `agap.incident.*`, classification rules, report templates | classification latency; report on time | 100% on time |
+| Resilience testing (Art. 24–26) | Scheduled resilience/DR/chaos workflows | tests run vs plan; findings closed | 100% of plan |
+| ICT third-party risk, register of information (Art. 28–30) | 3P register from product definition | register completeness; exit-plan coverage | 100% critical 3P with exit plan |
+| Delivery performance (DORA four keys + reliability) | `Promote_Environment` events | deployment frequency, lead time, CFR, recovery time, SLO attainment | GA targets in MVP analysis §7 |
+
+**SPC method.** For each metric AGAP computes a PPB after ≥ 20 data points (releases, weeks or incidents) and plots an **XmR (individuals and moving range) chart**: centre line = mean, UCL/LCL = mean ± 2.66 × average moving range (bounded at 0 where negative). Special-cause signals use the Western Electric rules (one point beyond 3σ; 2 of 3 beyond 2σ on one side; 8 in a row on one side). A signal raises `agap.process.special-cause`, opens a CAPA card, and is shown on the dashboard; baselines are recomputed only after a deliberate process change (recorded as an ADR), so a degraded process cannot quietly reset its own limits. Process performance models (e.g. predicted lead time from increment size and HITL wait) are added in MVP-4.
+
+### 18.10 Operating model carried from the Engineering Lead structure
+
+| Element | In AGAP |
+|---|---|
+| Chief orchestrator + squads (BDAT + CI/CD-DevSecOps) | Orchestrator hierarchy §18.8; squad roles = agent types |
+| Traceable backlog (Kaneo-style cards, START/PROGRESS/DONE) | Built-in backlog with the same card lifecycle; export to Jira/Kaneo via connector |
+| Orders files with stable prefixes | Prompt assembly: stable prefix + task file index + ask last (cache-shaped) |
+| Ratchet gates (locked journey metric, guardrails 100%, heldout, keep-or-revert) | Every increment's gate; graders hashed and immutable during a round |
+| Cumulative regression | Each MVP/release keeps earlier journeys green; regression manifest per release |
+| Budget and economics (pillar metadata, model routing) | Cost ledger + routing policy per orchestrator; dashboard costs |
