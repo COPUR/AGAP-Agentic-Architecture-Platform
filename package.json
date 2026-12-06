@@ -1,0 +1,16 @@
+{
+  "name": "agap-agentic-architecture-platform",
+  "private": true,
+  "version": "0.0.1",
+  "description": "AGAP - Enterprise Grade Agentic Architecture Platform (Draft MVP architecture pack)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check:gherkin": "node tools/check-gherkin.mjs tests/journeys/features"
+  },
+  "devDependencies": {
+    "@cucumber/gherkin": "43.1.0",
+    "@cucumber/messages": "35.0.0"
+  }
+}

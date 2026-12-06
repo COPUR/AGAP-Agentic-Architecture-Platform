@@ -1,0 +1,25 @@
+---
+status: accepted (draft MVP)
+date: 2026-12-06
+decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33)
+consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
+---
+
+# ADR-AGAP-004: Model provider abstraction – local-first, cloud by policy
+
+## Context
+
+Ali requires "local LLM or cloud vendor models" as a configuration. Red Bank already has an OpenAI-compatible adapter with tiers, engine profiles (vLLM/SGLang), circuit breaker and an off-by-default cloud escalation tier.
+
+## Decision
+
+- Port `LlmProvider` + `TieredLlmProvider` + `CognitiveClient` (Deterministic Sandwich) into `@agap/cognitive-core`.
+- Adapters: `scripted` (deterministic journeys/CI), `ollama` 0.40 (laptops), `vllm` 0.34 / `sglang` (GPU hosts), `cloud` (Gemini, OpenAI/Azure OpenAI, Anthropic via Bedrock/Vertex) behind a model gateway.
+- Config `modelProvider.mode = local | cloud | hybrid`; tiers `guard`, `slm`, `llm`, `vision`, `embed`; model ids from env, never hardcoded.
+- OPA decides per call: data class × residency × tenant policy; restricted/confidential never leave local; cloud calls PII-redacted, metered in CostLedger, logged with OTel GenAI conventions, and the vendor is in the DORA third-party register.
+- Fine-tune levels 8–10 are only available with local models (LoRA adapters).
+
+## Consequences
+
+- Same code path in sandbox, CI and production; switching provider is configuration plus an approval.
+− Quality varies across providers; mitigated by locked domain eval sets and the self-healing loop.

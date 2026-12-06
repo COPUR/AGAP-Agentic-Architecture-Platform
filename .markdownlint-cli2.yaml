@@ -1,0 +1,10 @@
+config:
+  default: true
+  MD013: false   # long table rows are intentional
+  MD033: false   # <br/> inside mermaid labels
+  MD024: false
+  MD041: false
+  MD060: false
+  MD029: false
+ignores:
+  - node_modules/**
