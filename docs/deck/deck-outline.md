@@ -71,8 +71,8 @@ Each slide: **Key message** (the headline) · **Content** · **Visual** · **Spe
 - Key message: AGAP scans the company's code repositories, service catalogue (CMDB), process models and API catalogues, and recommends reuse with the money saved.
 - Content: reuse card "customer-profile service already does this: fit 92%, owner known, estimated saving X"; Leyla accepts or says why not.
 - Visual: reuse report mock-up with a savings badge (target values).
-- Notes: Read-only access; only metadata kept.
-- Source: vision §18.4, ADR-AGAP-010, journey AGAP-J16.
+- Notes: Read-only access; only metadata kept. Connectors are installable: any brand or a custom in-house component can be added after it passes checks; a failing connector is isolated so the rest of AGAP stays up.
+- Source: vision §18.4, §19, ADR-AGAP-010, ADR-AGAP-015, journeys AGAP-J16, J24, J25.
 
 ## 9. One dashboard for everything Leyla needs
 
@@ -126,7 +126,7 @@ Each slide: **Key message** (the headline) · **Content** · **Visual** · **Spe
 - Key message: After launch AGAP keeps the product healthy and proves EU DORA compliance with measured, controlled processes (CMMI Level 4).
 - Content: the delivery metrics (how often we release, how fast, how often a change fails, how fast we recover, reliability) on control charts; an unusual point opens a corrective action automatically.
 - Visual: one control chart with upper/lower limits and a flagged point.
-- Notes: CMMI Level 4 = "quantitatively managed": decisions based on statistics, not opinions. EU DORA does not prescribe CMMI; AGAP uses it as the maturity yardstick.
+- Notes: CMMI Level 4 = "quantitatively managed": decisions based on statistics, not opinions. EU DORA does not prescribe CMMI; AGAP uses it as the maturity yardstick and plans for a formal external Level 4 appraisal (evidence collected along the way, readiness in the last milestone).
 - Source: vision §18.9, ADR-AGAP-011, journey AGAP-J22.
 
 ## 16. Why it is safe to trust
@@ -139,7 +139,7 @@ Each slide: **Key message** (the headline) · **Content** · **Visual** · **Spe
 ## 17. The plan: what arrives when
 
 - Key message: Value in small steps; each step keeps everything earlier working.
-- Content: MVP-0 Draft: questionnaire v0, build a feature, undo it after approval (~1 week) · MVP-1 Guided onboarding & Test · MVP-2a Discover & reuse · MVP-2b Staging, Pilot & Production · MVP-3 Dashboard settings, CoE & control charts · MVP-4 Maintain at scale · MVP-5 Enterprise GA.
+- Content: MVP-0 Draft: questionnaire v0, build a feature, undo it after approval (~1 week) · MVP-1 Guided onboarding & Test · MVP-2a Discover, reuse and installable adapters · MVP-2b Staging, Pilot & Production · MVP-3 Dashboard settings, CoE & control charts · MVP-4 Maintain at scale · MVP-5 Enterprise GA and appraisal readiness.
 - Visual: horizontal ladder with Leyla's journey stages coloured under each rung.
 - Notes: Each rung is "done" only when its user journeys pass end to end.
 - Source: `docs/mvp/AGAP-MVP-analysis.md` §1.
@@ -171,17 +171,17 @@ Each slide: **Key message** (the headline) · **Content** · **Visual** · **Spe
 
 ### A4. EA, BPM and CMDB interoperability
 
-- ArchiMate 3.2 Open Exchange + BPMN 2.0 canonical; EaConnector plugin SPI for 12 EA tools; BPM/CMDB T-1 ingestion (daily snapshot + CDC, reconciliation, data quality, lineage, drift report).
+- ArchiMate 3.2 Open Exchange + BPMN 2.0 canonical; installable adapters (any vendor or custom) on the Adapter Fabric, behind the Adapter Boundary; BPM/CMDB T-1 ingestion (daily snapshot + CDC, reconciliation, data quality, lineage, drift report).
 - Source: vision §16–§17, ADR-AGAP-006, ADR-AGAP-007, journeys AGAP-J11..J13.
 
 ### A5. Questionnaire engine and discovery connectors
 
-- Declarative question graph + dependency-driven follow-ups; read-only discovery SPI (git, API registry, CMDB, BPM, EA) and the reuse score formula.
+- Declarative question graph + dependency-driven follow-ups; read-only discovery ports (code hosts, API registry, CMDB, BPM, EA) on the installable Adapter Fabric, with conformance tests, and the reuse score formula.
 - Source: ADR-AGAP-008, ADR-AGAP-010.
 
 ### A6. SLAs, DORA targets and CMMI L4 method
 
-- Prod control plane 99.9%; rollback < 15 min; RPO 15 min / RTO 1 h; T-1 data by 06:00; DORA GA targets (on demand, lead time < 1 day, CFR < 10%, recovery < 1 h, reliability ≥ 99.5% of SLO windows); XmR limits = mean ± 2.66 × average moving range, Western Electric rules.
+- Prod control plane 99.9%; rollback < 15 min; RPO 15 min / RTO 1 h; T-1 data by 06:00; DORA GA targets (on demand, lead time < 1 day, CFR < 10%, recovery < 1 h, reliability ≥ 99.5% of SLO windows); XmR limits = mean ± 2.66 × average moving range, Western Electric rules; formal external CMMI L4 appraisal readiness and mock appraisal in MVP-5.
 - Source: MVP analysis §6, §7, §7.1, ADR-AGAP-011.
 
 ### A7. Configuration dials and security

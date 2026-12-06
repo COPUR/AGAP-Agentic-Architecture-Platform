@@ -145,3 +145,8 @@ Parity count: 79 Red Bank rows → 79 AGAP requirements; 0 dropped; 6 deferred w
 - Red Bank rows that the new scope strengthens: AGAP-RB-040 Build-vs-Buy agent → its scoring feeds discovery & reuse in MVP-2a; its HIGH-risk HITL gate lands in MVP-2b (deferral reason unchanged); Red Bank recover() and kill switch → generalised by the exception catalogue (ADR-AGAP-012); Red Bank domain agents → orchestrated by chief and sub-orchestrators (ADR-AGAP-009).
 
 Parity count after re-slot: 79 Red Bank rows → 79 AGAP requirements; **0 dropped**; 6 deferred with reason (unchanged); 10 superseded (unchanged).
+
+## 11. Re-slot of 6 Dec 2026 20:08–20:11 (appraisal and Adapter Fabric) – parity impact
+
+- Formal external CMMI L4 appraisal readiness and the Adapter Fabric / Adapter Boundary are **additive** (AGAP-NR-017..019). No Red Bank row is dropped or deferred further.
+- Discovery, EA, CMDB and BPM rows keep their landing MVP. Vendor-first phrasing is removed: those rows are met by canonical ports and installable adapters (example adapters only). AGAP-RB-040 still feeds reuse scoring in MVP-2a.
