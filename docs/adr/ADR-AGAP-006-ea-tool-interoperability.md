@@ -1,21 +1,21 @@
 ---
-status: accepted (draft MVP)
+status: accepted (draft MVP; amended 6 Dec 2026 20:08–20:11)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33; scope from Ali 18:24)
+decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33; scope from Ali 18:24, amended 20:08–20:11 brand-agnostic installable adapters)
 ---
 
 # ADR-AGAP-006: EA tool interoperability via ArchiMate OEF + BPMN 2.0 and an EaConnector plugin SPI
 
 ## Context
 
-AGAP must interoperate with Software AG Alfabet, ARIS, Bizzdesign and the other EA tools evaluated in Gartner's Magic Quadrant (SAP LeanIX, Ardoq, MEGA HOPEX, Orbus iServer365, BOC ADOIT, Avolution ABACUS, Capsifi, QualiWare, Planview). Every tool has its own metamodel and API; point-to-point mappings would explode.
+AGAP must interoperate with whatever EA repository the client already uses, including a custom in-house repository. Every tool has its own metamodel and API; point-to-point mappings would explode. Named products are examples only, not a delivery order (Ali 20:08–20:11). Install, isolation and the Adapter Boundary are in ADR-AGAP-015.
 
 ## Decision
 
 - Canonical interchange: ArchiMate 3.2 Model Exchange File Format for architecture, BPMN 2.0 XML for processes; AGAP's internal graph is a superset of ArchiMate core with `agap:` properties for extensions.
 - `EaConnector` SPI (`pull`, `push(dry-run|apply)`, `metamodelMap`, `capabilities`, `health`), one plugin per tool; native APIs used where they add delta/webhooks; OEF file exchange as the universal fallback.
 - Bidirectional sync with attribute ownership (EA tool = target state and roadmap; AGAP = delivery/runtime facts; CMDB = infrastructure CIs), three-way merge, HITL `ea-conflict` review for unowned conflicts, deletions as `retired`, dry-run before apply.
-- Rollout: MVP-2 generic OEF/BPMN + LeanIX + Bizzdesign; MVP-3 Ardoq, Alfabet, ARIS; MVP-4 HOPEX, iServer365, ADOIT, ABACUS; MVP-5 Capsifi, QualiWare, Planview via SPI.
+- Rollout: MVP-2 delivers the EaConnector port on the Adapter Fabric (ADR-AGAP-015): capability descriptors, conformance tests, generic ArchiMate OEF and BPMN 2.0, and at least one example adapter (vendor or custom) to prove the SPI. Further adapters are installed when a tenant needs them; no vendor is first.
 
 ## Consequences
 

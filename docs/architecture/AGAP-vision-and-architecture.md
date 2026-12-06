@@ -4,7 +4,7 @@ Vision and architecture, Draft v0.1 (EL-33, 6 Dec 2026, Engineering Lead for Ali
 
 ## Index
 
-0. North star: TOGAF-to-DORA lifecycle, ADM mapping, closed loop (§0) · 1. Context and goals (§1) · 2. Capability map (§2) · 3. C4 context (§3) · 4. C4 containers (§4) · 5. Choreography + Temporal, per-feature checkpoints, HITL rollback (§5) · 6. Input pipelines (§6) · 7. Outputs (§7) · 8. Environment promotion (§8) · 9. CoE telemetry, EA traceability, CDC, CMDB (§9) · 10. Developer portal registrar (§10) · 11. Reporting (§11) · 12. Configuration model (§12) · 13. Technology choices with versions (§13) · 14. Security and compliance architecture (§14) · 15. Reuse from Red Bank (§15) · 16. EA tool connector layer (§16) · 17. BPM repositories and CMDB T-1 ingestion (§17) · 18. Product lifecycle & user journey: PRE-SEAT, BDAT, product definition, discovery & reuse, environments, dashboard, exception catalogue, orchestrator hierarchy, CMMI L4 quantitative management (§18)
+0. North star: TOGAF-to-DORA lifecycle, ADM mapping, closed loop (§0) · 1. Context and goals (§1) · 2. Capability map (§2) · 3. C4 context (§3) · 4. C4 containers (§4) · 5. Choreography + Temporal, per-feature checkpoints, HITL rollback (§5) · 6. Input pipelines (§6) · 7. Outputs (§7) · 8. Environment promotion (§8) · 9. CoE telemetry, EA traceability, CDC, CMDB (§9) · 10. Developer portal registrar (§10) · 11. Reporting (§11) · 12. Configuration model (§12) · 13. Technology choices with versions (§13) · 14. Security and compliance architecture (§14) · 15. Reuse from Red Bank (§15) · 16. EA tool connector layer (§16) · 17. BPM repositories and CMDB T-1 ingestion (§17) · 18. Product lifecycle & user journey: PRE-SEAT, BDAT, product definition, discovery & reuse, environments, dashboard, exception catalogue, orchestrator hierarchy, CMMI L4 quantitative management and formal appraisal readiness (§18) · 19. Adapter Fabric and Adapter Boundary (§19)
 
 ## 0. North star (Ali, 6 Dec 2026 18:26)
 
@@ -96,11 +96,13 @@ DORA four keys (deployment frequency, lead time for changes, change failure rate
 | C17 Maintenance autonomy | Self-healing, dependency updates, drift remediation bounded by exception level (§0.4) | 3 / 4 |
 | C18 Guided onboarding | PRE-SEAT questionnaire, dependency/impact-driven questions (rate, SLA, migration), BDAT questionnaire, Product Charter (§18.2) | 0 (PRE-SEAT v0) / 1 |
 | C19 Product definition | Vision, use cases, in-house customers, provided endpoints with recommendations, consumed endpoints, API key strategy, 3P register (§18.3) | 1 |
-| C20 Discovery & reuse | Git, API registry, CMDB, BPM, EA discovery; reuse score; cost avoided (§18.4) | 2 |
+| C20 Discovery & reuse | Code-host, API-registry, CMDB, BPM, EA discovery via installable adapters; reuse score; cost avoided (§18.4, §19) | 2 |
 | C21 Product dashboard | Inputs, AI-SDLC monitor, environments/destinations, rollout, DORA targets, phase events, feature sets, releases and costs (§18.5) | 1 / 2 / 3 |
 | C22 Exception catalogue | Per-product exception list, automatic checkpoint rollback with best-effort salvage (§18.7) | 1 |
 | C23 Orchestrator hierarchy | Chief + sub-orchestrators per subproduct, tiered shared memory, per-orchestrator model policy (§18.8) | 2 |
 | C24 Quantitative management (CMMI L4) | Process performance baselines, XmR control limits, special-cause → CAPA, EU DORA obligation measures (§18.9) | 3 / 4 |
+| C25 Appraisal readiness | Evidence repository mapped to CMMI practice areas, objective evidence from telemetry/backlog/git, gap analysis, mock appraisal, appraiser access (§18.9) | 1 (capture) / 2 (repository) / 4 (gap) / 5 (readiness) |
+| C26 Adapter Fabric and Adapter Boundary | Installable adapters (registry, manifest, SDK, conformance, sandbox, hot install) for code hosts, API registries, CMDB, BPM, EA, ITSM, LLM providers and deploy targets; anti-corruption layer with versioned canonical ports, isolation, contract tests, degraded mode (§19, ADR-AGAP-015) | 2 |
 
 ## 3. C4 – System context
 
@@ -113,7 +115,7 @@ Person(approver, "Approver (CAB, risk, SRE)", "HITL decisions incl. rollback")
 Person(dev, "Developer", "Consumes scaffolds, APIs")
 System(agap, "AGAP", "Agentic platform: intake, design, build, govern, promote, trace")
 System_Ext(figma, "Figma", "Design files (REST API / Dev Mode MCP)")
-System_Ext(git, "Git hosting (GitHub/GitLab)", "Repos, PRs, CI")
+System_Ext(git, "Code hosts (any git, via Adapter Fabric)", "Repos, PRs, CI")
 System_Ext(llm, "Model providers", "Local vLLM/Ollama or cloud vendor")
 System_Ext(chat, "Slack / Teams", "Approval channel")
 System_Ext(idp, "Corporate IdP", "OIDC / SAML, SCIM")
@@ -121,7 +123,7 @@ System_Ext(cmdb, "CMDB (e.g. ServiceNow)", "CIs, change records")
 System_Ext(k8s, "Runtime platforms", "Kubernetes/OpenShift, cloud accounts")
 System_Ext(itsm, "ITSM / Jira", "Change tickets, epics")
 System_Ext(obs, "Observability stack", "Grafana, Prometheus, Tempo, Loki")
-System_Ext(ea, "EA tools", "LeanIX, Bizzdesign, Alfabet, ARIS, Ardoq, HOPEX, iServer, ADOIT, ABACUS ...")
+System_Ext(ea, "EA / BPM / CMDB / ITSM tools", "any vendor or custom adapter, via Adapter Fabric")
 System_Ext(bpm, "BPM repositories", "ARIS, Signavio, Camunda, Bizagi")
 Rel(ba, agap, "Submits features")
 Rel(arch, agap, "Governs")
@@ -159,7 +161,7 @@ System_Boundary(agap, "AGAP") {
   Container(cdc, "CDC", "Debezium 3.7 (Kafka Connect)", "Outbox relay, CMDB/DB change feeds [MVP-2]")
   ContainerDb(pg, "Platform DB", "PostgreSQL 18 + pgvector", "Increments, checkpoints, approvals, traceability graph, skill packs, outbox [MVP-0]")
   Container(otel, "OTel collector", "OpenTelemetry Collector 0.166", "Traces/metrics/logs → Prometheus/Tempo/Loki/Grafana 13 [MVP-1]")
-  Container(eac, "EA / BPM / CMDB connectors", "@agap/ea-* plugins (SPI)", "ArchiMate OEF, BPMN 2.0, LeanIX, Bizzdesign, Alfabet, ARIS, ... ; T-1 snapshot + CDC [MVP-2+]")
+  Container(eac, "Adapter Fabric + Adapter Boundary", "@agap/adapter-fabric", "installable adapters (vendor or custom), canonical ports, isolation, conformance [MVP-2a]; T-1 snapshot + CDC")
   Container(idp, "Identity", "Keycloak 26.8 (or corporate IdP)", "OIDC, groups → approval roles [MVP-0]")
 }
 Rel(user, portal, "HTTPS, OIDC")
@@ -395,7 +397,7 @@ See `agap/analysis/redbank-deep-dive.md` §3 for the reuse/adapt/drop table. In 
 - **BPMN 2.0 XML (OMG, incl. DI)** for processes.
 - AGAP's internal canonical model is a typed property graph whose node/edge types are a superset of ArchiMate 3.2 core + AGAP extensions (`FeatureIncrement`, `Checkpoint`, `Control`, `SLO`, `Release`) carried as ArchiMate properties with an `agap:` namespace, so round-trips through the exchange format are lossless for ArchiMate content and lossless-with-properties for extensions.
 
-**Plugin SPI.** `EaConnector` (TypeScript interface, packaged as `@agap/ea-<tool>` plugins, discovered via the config):
+**Canonical port.** `EaConnector` is a versioned port on the Adapter Fabric (ADR-AGAP-015). Adapters are installable packages (`@agap/adapter-…` or a tenant's own package), never compiled into the core. Example sketch:
 
 ```ts
 interface EaConnector {
@@ -408,7 +410,7 @@ interface EaConnector {
 }
 ```
 
-Every connector ships contract tests against a recorded fake of the tool's API plus an ArchiMate OEF round-trip test; credentials come from the vault; each tool is a registered ICT third-party arrangement (EU DORA Art. 28).
+Every adapter ships contract tests against a recorded fake of its API plus an ArchiMate OEF round-trip test, and must pass fabric conformance tests before it can be enabled. Credentials come from the vault (least privilege). Each installed adapter that talks to a third party is a registered ICT third-party arrangement (EU DORA Art. 28). The Adapter Boundary translates to the canonical model and isolates failures (§19).
 
 **Sync and conflict policy.**
 
@@ -433,22 +435,15 @@ Every connector ships contract tests against a recorded fake of the tool's API p
 
 Exact type names differ per tenant configuration; each plugin's `metamodelMap()` YAML is validated against the tenant's live metamodel at connect time (PoT step).
 
-**Tools and APIs (verify each in its PoT; vendor names and Gartner Magic Quadrant placement change between editions).**
+**Example adapters (not a delivery order).** MVP-2 delivers the port, the Adapter Fabric, generic ArchiMate OEF and BPMN 2.0 file exchange, conformance tests, and at least one example adapter (vendor or custom) to prove the path. Any other adapter — including the kinds of products often compared in analyst EA-tool reports, or a custom in-house repository — is installed when a tenant needs it, in any later increment. The table below is a catalogue of *example* interfaces a community or tenant adapter might use; it is not a priority list and no vendor is required first.
 
-| Tool | Interface to use | Formats | MVP |
+| Example kind | Typical interface an adapter might use | Formats | Notes |
 |---|---|---|---|
-| Generic ArchiMate OEF file exchange (Archi, any compliant tool) | file / Git | ArchiMate OEF | **MVP-2** |
-| Generic BPMN 2.0 XML | file / Git | BPMN 2.0 | **MVP-2** |
-| SAP LeanIX | GraphQL + REST (Integration API) | native, ArchiMate via mapping | **MVP-2** |
-| Bizzdesign (Horizzon / Enterprise Studio) | Horizzon REST API; OEF import/export | ArchiMate OEF, BPMN | **MVP-2** |
-| Ardoq | REST API | native | **MVP-3** |
-| Software AG Alfabet | Alfabet RESTful services | native, OEF via mapping | **MVP-3** |
-| ARIS (architecture + process repository) | ARIS REST APIs; AML/BPMN export | BPMN 2.0, AML, ArchiMate method | **MVP-3** |
-| MEGA HOPEX | HOPEX GraphQL/REST API | native, OEF | **MVP-4** |
-| Orbus iServer365 | REST/OData API | native, OEF | **MVP-4** |
-| BOC ADOIT | REST API; OEF import/export | ArchiMate OEF | **MVP-4** |
-| Avolution ABACUS | REST API; OEF import/export | ArchiMate OEF | **MVP-4** |
-| Capsifi, QualiWare, Planview (EA) | REST APIs | native / OEF | **MVP-5** (plugin via SPI, community or on demand) |
+| Generic ArchiMate OEF file exchange (any compliant tool) | file / git | ArchiMate OEF | Ships in MVP-2 as the universal fallback |
+| Generic BPMN 2.0 XML | file / git | BPMN 2.0 | Ships in MVP-2 as the universal fallback |
+| Commercial EA suites (examples: the major cloud and on-prem EA repositories) | vendor REST/GraphQL/OData, plus OEF where offered | native and/or OEF, BPMN | Example adapters only; install via the fabric |
+| Commercial BPM or CMDB suites | vendor REST, bulk export, change feed or CDC | native, BPMN, or a documented export | Same rule; T-1 cadence in §17 |
+| Custom in-house repository | whatever the tenant implements against the port and SDK | as declared in the manifest | First-class; must pass conformance |
 
 ## 17. BPM repositories and CMDB with T-1 freshness (Ali, 18:24)
 
@@ -523,13 +518,15 @@ flowchart LR
 
 ### 18.4 Discovery and reuse before build (ADR-AGAP-010)
 
-| Source | Connector (read-only) | What it finds | MVP |
+| Source kind | Canonical port (read-only) | What it finds | MVP |
 |---|---|---|---|
-| Git hosts | GitHub, GitLab, Bitbucket, Azure DevOps (REST + shallow clone into an ephemeral sandbox) | services, languages, build files, OpenAPI/AsyncAPI files, Dockerfiles, IaC, test coverage, licences | 2 |
-| API registries | Backstage catalog, Apicurio Registry, gateway catalogs (Kong, Apigee, Azure APIM, AWS API Gateway), SwaggerHub/Postman | published APIs, versions, owners, consumers | 2 |
-| CMDB | ServiceNow, BMC Helix, iTop (§17, T-1) | CIs, relationships, environments, owners | 2 |
-| BPM / process repositories | ARIS, Signavio, Camunda, Bizagi (§17) | processes, tasks, events that already exist | 2 |
-| EA tools | §16 connectors | capabilities, applications, interfaces | 2 |
+| Code hosts (git) | `DiscoveryConnector` kind `code-host` (shallow clone into an ephemeral sandbox) | services, languages, build files, OpenAPI/AsyncAPI files, Dockerfiles, IaC, test coverage, licences | 2 |
+| API registries | `DiscoveryConnector` kind `api-registry` | published APIs, versions, owners, consumers | 2 |
+| CMDB | `DiscoveryConnector` kind `cmdb` (§17, T-1) | CIs, relationships, environments, owners | 2 |
+| BPM / process repositories | `DiscoveryConnector` kind `bpm` (§17) | processes, tasks, events that already exist | 2 |
+| EA tools | `EaConnector` port (§16) | capabilities, applications, interfaces | 2 |
+
+Adapters for these kinds are **installed** through the Adapter Fabric (§19, ADR-AGAP-015): any vendor product or a custom in-house component can be added, versioned, enabled after conformance tests, disabled or uninstalled, without a core change. The core never depends on a vendor type; the Adapter Boundary translates to the canonical model and isolates failures. Named products, if mentioned elsewhere, are examples only, not a delivery order.
 
 **Reuse score** per requirement = functional fit (embedding + rule match on capability, entity and operation) × non-functional fit (SLA, data class, residency) × health (owner exists, recent commits, coverage, CVEs) − integration cost. Cost avoided = estimated build points × team rate − integration points × rate (rates from the dashboard). Candidates above threshold are shown first; the user decides; "build anyway" needs a reason (recorded as an ADR line). Discovery never writes to the source systems and stores only metadata, not source code, outside the ephemeral sandbox.
 
@@ -598,6 +595,14 @@ CMMI Level 4 ("Quantitatively Managed") means the process is managed with **quan
 
 **SPC method.** For each metric AGAP computes a PPB after ≥ 20 data points (releases, weeks or incidents) and plots an **XmR (individuals and moving range) chart**: centre line = mean, UCL/LCL = mean ± 2.66 × average moving range (bounded at 0 where negative). Special-cause signals use the Western Electric rules (one point beyond 3σ; 2 of 3 beyond 2σ on one side; 8 in a row on one side). A signal raises `agap.process.special-cause`, opens a CAPA card, and is shown on the dashboard; baselines are recomputed only after a deliberate process change (recorded as an ADR), so a degraded process cannot quietly reset its own limits. Process performance models (e.g. predicted lead time from increment size and HITL wait) are added in MVP-4.
 
+#### 18.9.1 Formal external CMMI appraisal (Ali, 20:08; ADR-AGAP-011 amended)
+
+AGAP will be taken through a **formal external CMMI appraisal at maturity level 4**, using the CMMI model and official appraisal method current at the time of the appraisal (ISACA / CMMI Institute; as of this writing CMMI V3.x and the Benchmark Appraisal, or their successors). AGAP does not itself issue a CMMI rating.
+
+**Appraisal-readiness workstream.** An evidence repository maps each item to the practice areas in scope. Objective evidence is collected automatically from telemetry, the traceable backlog and git (rules classify; an LLM may only suggest a mapping). A gap analysis reports coverage and missing artefact types. A mock appraisal walks the pack and turns findings into CAPA cards. A time-boxed, read-only `appraiser` role can view and export only the evidence pack and process metrics (no secrets, source or personal data); access is audited; an immutable snapshot can be exported.
+
+**Timing.** Capture starts in earlier MVPs (events from MVP-0/1 are retained and tagged) so a history exists by appraisal time. Repository in MVP-2; measurement evidence linked in MVP-3; gap analysis in MVP-4; **readiness, mock appraisal and appraiser access in MVP-5**. Internal "in quantitative control" is an input to readiness, not a substitute for the formal rating. Booking an appraiser and paying fees need Ali's approval when a date is set.
+
 ### 18.10 Operating model carried from the Engineering Lead structure
 
 | Element | In AGAP |
@@ -608,3 +613,29 @@ CMMI Level 4 ("Quantitatively Managed") means the process is managed with **quan
 | Ratchet gates (locked journey metric, guardrails 100%, heldout, keep-or-revert) | Every increment's gate; graders hashed and immutable during a round |
 | Cumulative regression | Each MVP/release keeps earlier journeys green; regression manifest per release |
 | Budget and economics (pillar metadata, model routing) | Cost ledger + routing policy per orchestrator; dashboard costs |
+
+## 19. Adapter Fabric and Adapter Boundary (Ali, 20:08–20:11)
+
+**Brand-agnostic, installable, isolated.** Adapters for code hosts, API registries, CMDB, BPM, EA tools, ITSM, LLM providers and deploy targets are **installed** into AGAP (ADR-AGAP-015). A tenant can add a commercial brand or a custom in-house component without changing the core. Named products anywhere in these docs are examples, not a delivery order.
+
+```mermaid
+flowchart TB
+  CORE[AGAP core domain services]
+  PORTS[Canonical ports + canonical domain model<br/>semver, compatibility + deprecation window]
+  ACL[Adapter Boundary<br/>translate · timeout · circuit breaker · bulkhead · degrade]
+  REG[Adapter registry<br/>install · version · enable · disable · uninstall]
+  subgraph Sandboxes
+    A1[Vendor adapter A]
+    A2[Vendor adapter B]
+    A3[Custom in-house adapter]
+  end
+  CORE --> PORTS --> ACL
+  REG --> ACL
+  ACL --> A1
+  ACL --> A2
+  ACL --> A3
+```
+
+**Registry and lifecycle.** Install a signed package, list versions, enable (only after conformance tests pass), disable, uninstall, roll back. A manifest (`agap.adapter.yaml`) declares id, semver, kind, SPI version, capability descriptor, required secret names, resource limits and signature. An **SDK and template** ship so a tenant can build a custom adapter, with a fake backend and a CI conformance job. **Hot install** loads a new adapter without restarting core services.
+
+**Adapter Boundary (anti-corruption / abstraction layer).** The core depends only on the versioned canonical ports and the canonical domain model — never on a vendor or custom type, client or error. The Boundary translates both ways, runs each adapter **out-of-process** with least-privilege vault credentials, a network allow-list and CPU/memory limits, applies **timeouts, circuit breakers and bulkheads**, and on failure marks the adapter unhealthy while the **core stays up**. Contract tests run on both sides (core as consumer, adapter as provider). **Degraded mode:** reads serve the last good cached snapshot with a staleness warning; writes are queued or refused clearly; the rest of the product journey continues. See journeys AGAP-J24 (install a custom adapter and pass conformance) and AGAP-J25 (a faulty adapter is isolated and the platform stays healthy).
