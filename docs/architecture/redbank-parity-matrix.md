@@ -136,3 +136,12 @@ Legend for Mode: **Port** = carry code over with tests; **Adapt** = keep require
 | AGAP-RB-074 | Residency infra | MVP-4 | Requires cloud/on-prem target; not free |
 
 Parity count: 79 Red Bank rows → 79 AGAP requirements; 0 dropped; 6 deferred with reason; 10 superseded by a stronger implementation (requirement kept).
+
+## 10. Re-slot of 6 Dec 2026 19:45 (product lifecycle) – parity impact
+
+- The new product-lifecycle scope (PRE-SEAT/BDAT questionnaires, product definition, discovery & reuse, dashboard, exception catalogue, orchestrator hierarchy, Pilot Prod, CMMI L4 measurement) is **additive**: it is tracked as AGAP-NR-001..016 in `docs/mvp/AGAP-MVP-analysis.md` §10, not as Red Bank rows.
+- MVP-2 is split into **MVP-2a** (discovery, EA, CMDB, BPM) and **MVP-2b** (Staging, Pilot Prod, common Prod, ADM loop, ITSM, regulatory packs, Debezium). Rows marked "2" above land in 2a or 2b by that rule; no row moved to a later MVP. Rows for old MVP-3/4/5 keep their numbers.
+- Red Bank environment "Integration" is now called **Test**; rows mentioning promotion keep their requirement, only the environment name changes.
+- Red Bank rows that the new scope strengthens: AGAP-RB-040 Build-vs-Buy agent → its scoring feeds discovery & reuse in MVP-2a; its HIGH-risk HITL gate lands in MVP-2b (deferral reason unchanged); Red Bank recover() and kill switch → generalised by the exception catalogue (ADR-AGAP-012); Red Bank domain agents → orchestrated by chief and sub-orchestrators (ADR-AGAP-009).
+
+Parity count after re-slot: 79 Red Bank rows → 79 AGAP requirements; **0 dropped**; 6 deferred with reason (unchanged); 10 superseded (unchanged).

@@ -1,134 +1,195 @@
-# AGAP deck outline (18 slides, to be rendered later as an HTML deck)
+# AGAP deck outline: "From an idea to a product that runs itself, safely"
 
-Audience: CIO/CTO, chief architect, ARB/CAB, risk & compliance, engineering leads. Tone: executive first, one technical proof per slide. Visual system: dark navy background, one accent colour per lifecycle stage (TOGAF = violet, Build = blue, Deploy = teal, Run = green, Maintain = amber, Govern = red). Every number on a slide must be a target or a measured value, labelled as such (Red Bank "claims require evidence" rule, AGAP-RB-078).
+Version 2 (6 Dec 2026, after Ali's 19:45 product-lifecycle requirements). Rendered later as an HTML deck from this file.
 
-Each slide: **Title** · Key message (one sentence, the headline on the slide) · Content blocks · Visual · Speaker notes · Source in repo.
+**Audience, in order:** executives (CIO, COO, CRO), product owners, then architects and engineering leads (appendix). **Story:** one product owner, *Leyla*, takes a new payments product from a questionnaire to a dashboard to a monitored rollout and into maintenance. Every slide answers "what does the user see, what does AGAP do for her, why it is safe". **Language:** plain words, no acronyms on main slides without a one-line explanation; technical terms live in the appendix.
+
+**Visual system:** light background, one accent colour per journey stage (Ask = violet, Discover = indigo, Build = blue, Roll out = teal, Run = green, Maintain = amber, Govern = red). A thin journey bar across the top of every main slide shows where we are. Screens are mock-ups of the AGAP dashboard. Every number is labelled **target** or **measured** (Red Bank "claims require evidence" rule, AGAP-RB-078).
+
+Each slide: **Key message** (the headline) · **Content** · **Visual** · **Speaker notes** · **Source** in the repo.
 
 ---
 
-## 1. Title
+## 1. AGAP: from an idea to a product that runs itself, safely
 
-- **AGAP – Enterprise Grade Agentic Architecture Platform**
-- Key message: From TOGAF to DORA: an AI-driven, product-driven lifecycle with governed autonomy.
-- Content: subtitle "Architecture decision → backlog → build → HITL deploy → run → maintain → Phase H"; date; "Draft MVP".
-- Visual: the closed-loop ring (6 coloured arcs) as a hero graphic.
-- Notes: Positioning in one breath; mention it builds on the COPUR Red Bank framework.
-- Source: `docs/AGAP-vision-and-architecture.md` §0.
+- Key message: AGAP builds a product from scratch, rolls it out step by step to production, and keeps it healthy and compliant, with people in charge of every important decision.
+- Content: subtitle "Ask → Discover → Design → Build → Test → Staging → Pilot → Production → Maintain"; "Draft MVP, December 2026".
+- Visual: the journey bar as a hero ribbon with Leyla's avatar at the start.
+- Notes: One sentence of positioning: an agentic, whole-product platform; built on the Red Bank agentive framework plus a proven agent delivery model (chief orchestrators, squads, traceable backlog, gates).
+- Source: `README.md`, `docs/architecture/AGAP-vision-and-architecture.md` §0, §18.
 
-## 2. The problem
+## 2. Why this matters now
 
-- Key message: Regulated enterprises cannot let non-deterministic AI change production without evidence, traceability, a human decision and a clean undo.
-- Content: 4 pain cards – architecture drifts from reality (EA vs CMDB vs runtime); AI pilots stop at PoC; change approvals are slow and evidence is manual; EU DORA (2022/2554) makes ICT risk, incidents, testing and third parties auditable obligations.
-- Visual: 4 icon cards with one statistic slot each (fill only with sourced figures).
-- Notes: Tie to EU DORA applicability since 17 Jan 2025 and UAE CBUAE/PDPL expectations.
+- Key message: Companies want AI to deliver software faster, but in regulated industries every change must be explainable, approved, reversible and measured.
+- Content: three pains in plain words: projects re-build what already exists; AI pilots never reach production; EU DORA (in force since 17 Jan 2025) makes ICT risk, incidents, testing and suppliers auditable.
+- Visual: three icon cards.
+- Notes: Keep figures out unless sourced.
+- Source: vision §1.
 
-## 3. North star
+## 3. Meet Leyla and her product
 
-- Key message: AGAP is a TOGAF-to-DORA lifecycle platform with autonomy across implementation, roll-out and maintenance.
-- Content: the closed-loop mermaid diagram from vision §0.1 (render as SVG), 3 promises: governed autonomy, every change reversible, every step traceable.
-- Visual: lifecycle flowchart with HITL gate icons on each environment edge.
-- Source: vision §0.1.
+- Key message: Leyla owns a new "instant transfers" product; she is not an engineer and should not need to be one.
+- Content: her goal (launch in Q1), her constraints (budget, EU DORA, legacy core banking), what she wants (see progress, decide, not chase people).
+- Visual: persona card + the product idea on a sticky note.
+- Notes: The rest of the deck follows her week by week.
+- Source: journeys AGAP-J15, J21.
 
-## 4. TOGAF ADM mapped to agents and workflows
+## 4. Step 1 – AGAP starts with questions, not code (PRE-SEAT)
 
-- Key message: Every ADM phase has an agent, an artefact, a human gate and a durable workflow.
-- Content: ADM wheel (Preliminary, A–H, Requirements Management centre) with per-phase callouts: agent, artefact, HITL gate, Temporal workflow (table in vision §0.2).
-- Visual: TOGAF ADM wheel with AGAP overlays; Phase H arrow back from Run/Maintain.
-- Notes: Emphasise Requirements Management = traceability graph.
+- Key message: A short, friendly questionnaire captures what the product is, whether data is new or migrated, and what it depends on.
+- Content: example questions; "why we ask" under each; save and resume; result = a Product Charter Leyla approves.
+- Visual: mock-up of the PRE-SEAT screen with a progress bar "4 of 4 answered".
+- Notes: Questions come from a reviewed question library, so they are the same every time (reproducible, auditable).
+- Source: vision §18.2, ADR-AGAP-008, journey AGAP-J15-S1.
 
-## 5. Inputs → outputs
+## 5. Smart follow-up questions about load and service levels
 
-- Key message: Four input sets in, six governed outputs out.
-- Content: left column Sets 1–4 (Gherkin + domain + Figma; API/DB/IaC insights; SLA/DORA; regulatory skill packs); right column Outputs 1–6 (sandbox PoC, PoC/PoT, Int/Stg/Prod with HITL, CoE telemetry + EA traceability + CDC + CMDB, developer portal registrar, reporting).
-- Visual: funnel/pipeline diagram with the AGAP core in the middle.
-- Source: vision §6–7.
+- Key message: When Leyla names a dependency, AGAP asks only the questions that matter for it, such as expected peak rate, response time and cut-over window.
+- Content: "You use the core-banking customer API → how many calls per second at peak? how fast must it answer?"; impact analysis shows who else is affected.
+- Visual: small dependency map with a question bubble on one node.
+- Notes: Answers turn into targets (throughput, SLOs, recovery times) shown back in plain language.
+- Source: vision §18.2, journey AGAP-J15-S2.
 
-## 6. Architecture (C4 container)
+## 6. Step 2 – Designing the whole product (BDAT)
 
-- Key message: Temporal orchestrates inside a change; Kafka choreographs between contexts; humans approve through one Update.
-- Content: container diagram (vision §4): gateway, console/portal, Temporal workers, agent workers, cognitive core, model gateway, OPA, Kafka + Apicurio, Debezium, PostgreSQL + pgvector, OTel, Keycloak, EA/BPM/CMDB connectors.
-- Visual: C4 container diagram, Draft-MVP containers highlighted.
-- Notes: Versions table available in backup slide 18.
+- Key message: A second questionnaire covers Business, Data, Application and Technology, so the design starts complete.
+- Content: four quadrants with one example each; "I don't know yet" becomes a backlog item instead of a blocker.
+- Visual: four-quadrant BDAT card with a highlighted open item.
+- Notes: An architect reviews before design starts.
+- Source: vision §18.1, journey AGAP-J15-S3.
 
-## 7. Feature add/remove with checkpoints and HITL rollback
+## 7. Step 3 – Leyla describes her product in her own words
 
-- Key message: Every feature is an increment with a checkpoint; rollback is a workflow that runs only after approval.
-- Content: checkpoint chain C1 → C2 → C3; saga stack; rollback steps in reverse (flag off → traffic back → GitOps revert → DB expand/contract → IaC revert → CMDB/portal update → evidence); SLA "rollback < 15 min after approval" (target).
-- Visual: sequence diagram from vision §5.4 + timeline graphic.
-- Source: vision §5, ADR-AGAP-001.
+- Key message: Vision, use cases, internal customers, the services the product offers and uses, how API keys are managed, and which third parties are involved.
+- Content: AGAP suggests the endpoints (e.g. "POST /transfers"); picks the safest key strategy by default; every third party goes into the supplier register EU DORA requires.
+- Visual: product definition screen with a "suggested for you" card.
+- Notes: Suggestions come from the use cases and from what already exists in the company.
+- Source: vision §18.3, journey AGAP-J21.
 
-## 8. Human-in-the-loop model
+## 8. Step 4 – Before building anything, AGAP looks for what already exists
 
-- Key message: Risk- and environment-based approvals with quorum, TTL and verified evidence, across console, Slack and Teams.
-- Content: environment gate table (Sandbox by level, Integration 1, Staging 2, Production 2 + change record); hard floors; expiry = reject.
-- Visual: gate ladder with approver avatars.
-- Source: ADR-AGAP-003.
+- Key message: AGAP scans the company's code repositories, service catalogue (CMDB), process models and API catalogues, and recommends reuse with the money saved.
+- Content: reuse card "customer-profile service already does this: fit 92%, owner known, estimated saving X"; Leyla accepts or says why not.
+- Visual: reuse report mock-up with a savings badge (target values).
+- Notes: Read-only access; only metadata kept.
+- Source: vision §18.4, ADR-AGAP-010, journey AGAP-J16.
 
-## 9. Configuration: provider, fine-tune level, stack, exception level
+## 9. One dashboard for everything Leyla needs
 
-- Key message: Autonomy is a dial per domain, not a leap of faith.
-- Content: two dials – fine-tune level 1–10 and exception-handling level 1–10 with band descriptions; provider modes local/cloud/hybrid; stack profiles.
-- Visual: two radial dials + band legend; small YAML snippet.
-- Source: vision §12, ADR-AGAP-004.
+- Key message: Inputs, live progress and all delivery settings sit in one place.
+- Content: three tabs: Inputs (the four input sets), Monitor (the AI-driven delivery), Settings (environments, rollout, metrics, events, features, releases and costs).
+- Visual: full dashboard mock-up with the three tabs.
+- Notes: Everything on the dashboard is also an API, so the same actions work from Slack, Teams or automation.
+- Source: vision §18.5, ADR-AGAP-014, journey AGAP-J17.
 
-## 10. Maintenance autonomy
+## 10. Watching AI agents build the product
 
-- Key message: Self-healing, dependency updates and drift remediation run continuously, inside the bounds the exception level sets.
-- Content: Maintenance_Loop triggers (SLO burn, CVE, Dependabot, IaC drift, CMDB/EA drift); band behaviour 1–10; every action is a checkpointed increment.
-- Visual: loop diagram Run → Detect → Propose → (Approve) → Apply → Verify → Phase H.
-- Source: vision §0.4.
+- Key message: Leyla sees which agents are working, what they built, which tests pass, what is waiting for her, and what it costs so far.
+- Content: one chief orchestrator per product; specialist squads; each feature is built test-first and saved as a checkpoint.
+- Visual: SDLC monitor mock-up: stage, agents, checkpoints timeline, "2 approvals waiting", cost meter.
+- Notes: This is the Engineering Lead operating model built into the product.
+- Source: vision §18.5, §18.10, journey AGAP-J17-S2.
 
-## 11. EA tool interoperability
+## 11. Leyla decides: approvals and features in or out
 
-- Key message: AGAP speaks ArchiMate 3.2 and BPMN 2.0 and plugs into the client's EA tool, bidirectionally.
-- Content: connector SPI; tool rollout (MVP-2 OEF/BPMN, LeanIX, Bizzdesign; MVP-3 Ardoq, Alfabet, ARIS; MVP-4 HOPEX, iServer365, ADOIT, ABACUS; MVP-5 Capsifi, QualiWare, Planview); conflict policy (ownership, three-way merge, HITL review, retire not delete).
-- Visual: hub-and-spoke with tool logos placeholders (text labels if logos not licensed).
-- Source: vision §16, ADR-AGAP-006.
+- Key message: Nothing important happens without a named person approving it, and any feature can be added or removed safely.
+- Content: approval queue with evidence; removing a feature is an approved, undoable change; release dates and budgets with a warning when a release would go over budget.
+- Visual: approval card + release calendar with budget bar.
+- Notes: Higher environments need two approvers; the approver can never be the author.
+- Source: ADR-AGAP-003, journey AGAP-J4, AGAP-J17-S3.
 
-## 12. BPM + CMDB with T-1 freshness
+## 12. Rolling out step by step: Test, Staging, Pilot, Production
 
-- Key message: Yesterday's estate, reconciled with EA and live telemetry by 06:00, with lineage.
-- Content: snapshot 02:00 → DQ → reconcile → drift report 07:00; CDC delta < 15 min; drift types; BPMN → choreography proposal.
-- Visual: daily timeline 00:00–08:00 with milestones; drift report mock.
-- Source: vision §17, ADR-AGAP-007.
+- Key message: Each release climbs four steps; real users see it first in a small pilot, then everyone.
+- Content: Test (automatic checks) → Staging (production-like) → Pilot Prod (e.g. 5% of traffic in one region) → common Prod (all customers, in steps); Leyla chooses where each one runs and how it rolls out.
+- Visual: staircase graphic with gates and approver icons.
+- Notes: A problem in the pilot stops the rollout before most customers are touched.
+- Source: vision §8, §18.6, ADR-AGAP-013, journey AGAP-J18.
 
-## 13. Telemetry, traceability, developer portal, reporting
+## 13. When something goes wrong, AGAP undoes it and keeps the good work
 
-- Key message: One graph from requirement to production CI, visible in Grafana, Backstage and reports.
-- Content: OTel (GenAI conventions, cost), traceability chain, Backstage registrar entities, report catalogue.
-- Visual: traceability chain graphic + dashboard thumbnail placeholders.
-- Source: vision §9–11.
+- Key message: Every product has a list of known exceptions; if one happens, AGAP returns to the last good checkpoint and saves the useful parts.
+- Content: example "a test failed after a change → back to the last green version in minutes, the change kept as a draft"; automatic in test environments, human-approved in production.
+- Visual: timeline with a red dot and a curved arrow back to the green checkpoint.
+- Notes: Exceptions also count in the delivery metrics, so failure is visible, not hidden.
+- Source: vision §18.7, ADR-AGAP-012, journey AGAP-J19.
 
-## 14. SLAs, SLOs and DORA targets
+## 14. Growing the product: more orchestrators that share one memory
 
-- Key message: Targets are explicit per environment and measured automatically.
-- Content: production SLOs (99.9% control plane, approval round-trip p95 < 1 s, rollback < 15 min, RPO 15 min/RTO 1 h, T-1 by 06:00); DORA four keys + reliability (GA: on-demand deploys, lead time < 1 day, CFR < 10%, recovery < 1 h, ≥ 99.5% SLO windows met). All labelled "target".
-- Visual: two tables, traffic-light columns.
-- Source: MVP analysis §6–7.
+- Key message: Big products can add orchestrators for sub-products; they learn from the chief's memory, and new knowledge is approved before it is shared.
+- Content: tree: chief → "notifications" sub-orchestrator; each can use internal or cloud AI models; sensitive data always stays on internal models.
+- Visual: org-chart style tree with a shared memory "library" icon.
+- Source: vision §18.8, ADR-AGAP-009, journey AGAP-J20.
 
-## 15. Compliance by design
+## 15. Maintaining the product and staying compliant, with numbers
 
-- Key message: Controls and evidence for EU DORA, EU AI Act, ISO 27001, GDPR, UAE PDPL, CBUAE, PCI DSS – AGAP provides mechanisms, compliance decides.
-- Content: mapping table condensed (instrument → articles → AGAP mechanism); regulatory skill packs.
-- Visual: matrix heat map.
-- Source: MVP analysis §8.
+- Key message: After launch AGAP keeps the product healthy and proves EU DORA compliance with measured, controlled processes (CMMI Level 4).
+- Content: the delivery metrics (how often we release, how fast, how often a change fails, how fast we recover, reliability) on control charts; an unusual point opens a corrective action automatically.
+- Visual: one control chart with upper/lower limits and a flagged point.
+- Notes: CMMI Level 4 = "quantitatively managed": decisions based on statistics, not opinions. EU DORA does not prescribe CMMI; AGAP uses it as the maturity yardstick.
+- Source: vision §18.9, ADR-AGAP-011, journey AGAP-J22.
 
-## 16. MVP ladder
+## 16. Why it is safe to trust
 
-- Key message: Six rungs from a sandboxed PoC to an enterprise GA, each closing more of the loop.
-- Content: MVP-0 Sandboxed PoC → MVP-1 Governed Integration → MVP-2 Staging/Prod + ADM loop + EA/CMDB → MVP-3 Design-to-code & CoE → MVP-4 Autonomy & resilience → MVP-5 GA; journeys per rung; PoC vs PoT markers.
-- Visual: staircase with journey counts and effort.
-- Source: MVP analysis §1–3.
+- Key message: People decide, every change is reversible, every claim has evidence, and sensitive data stays inside.
+- Content: four promises: human approval on every important step; undo for every feature; full audit trail; local AI models by default.
+- Visual: four shields.
+- Source: vision §14, ADR-AGAP-003, ADR-AGAP-004.
 
-## 17. Built on Red Bank – full parity
+## 17. The plan: what arrives when
 
-- Key message: Every Red Bank capability is carried into AGAP; 79 of 79 traced, 0 dropped.
-- Content: reuse highlights (Deterministic Sandwich, grounding, cost ledger, DPoP/prompt guard, Slack HITL, kill switch); superseded implementations (file runtime → Temporal, Kafka REST → native + outbox, shared token → mTLS); deferred items with reasons.
-- Visual: two-column "kept / strengthened" with counts.
-- Source: `docs/redbank-parity-matrix.md`, `analysis/redbank-deep-dive.md`.
+- Key message: Value in small steps; each step keeps everything earlier working.
+- Content: MVP-0 Draft: questionnaire v0, build a feature, undo it after approval (~1 week) · MVP-1 Guided onboarding & Test · MVP-2a Discover & reuse · MVP-2b Staging, Pilot & Production · MVP-3 Dashboard settings, CoE & control charts · MVP-4 Maintain at scale · MVP-5 Enterprise GA.
+- Visual: horizontal ladder with Leyla's journey stages coloured under each rung.
+- Notes: Each rung is "done" only when its user journeys pass end to end.
+- Source: `docs/mvp/AGAP-MVP-analysis.md` §1.
 
-## 18. Next steps and the ask
+## 18. What we ask from you
 
-- Key message: Approve the Draft MVP scope; first PR is the architecture pack; MVP-0 journeys are next.
-- Content: decisions needed (none blocking for MVP-0); risks top 3 (rollback of DB changes, local model quality, laptop resources); timeline; backup: technology versions table (Temporal 1.32.2 / TS SDK 1.27.0, Kafka 4.x, Debezium 3.7.1, Backstage 1.57.4, OTel Collector 0.166.0, OPA 1.23.0, Keycloak 26.8.2, OpenTofu 1.13.11, vLLM 0.34.0, Ollama 0.40.21, Spring Boot 4.2.0, Java 25 LTS).
-- Visual: 3-column next steps; appendix table.
+- Key message: A pilot product, a product owner, and read-only access to the repositories and catalogues we should reuse from.
+- Content: three asks + the next milestone date (Draft MVP demo).
+- Visual: three numbered cards and a calendar marker.
+
+---
+
+## Appendix (technical depth for architects and engineering leads)
+
+### A1. Architecture at a glance
+
+- C4 container view: console + API gateway, Temporal workers, agent workers, Kafka with CloudEvents, PostgreSQL + pgvector, Keycloak, OPA, Backstage, model gateway (local vLLM/Ollama, optional cloud).
+- Source: vision §3, §4.
+
+### A2. Orchestrate inside, choreograph between
+
+- Temporal workflows per governed change (checkpoints, saga compensation, approvals as Updates, Worker Versioning + replay tests); Kafka + transactional outbox + Debezium between bounded contexts.
+- Source: vision §5, ADR-AGAP-001, ADR-AGAP-002.
+
+### A3. TOGAF ADM mapped to agents, artefacts, gates and workflows
+
+- ADM phases Preliminary–H and Requirements Management → agents, artefacts, HITL gates, Temporal workflows; closed loop through Phase H.
+- Source: vision §0.2, journey AGAP-J14.
+
+### A4. EA, BPM and CMDB interoperability
+
+- ArchiMate 3.2 Open Exchange + BPMN 2.0 canonical; EaConnector plugin SPI for 12 EA tools; BPM/CMDB T-1 ingestion (daily snapshot + CDC, reconciliation, data quality, lineage, drift report).
+- Source: vision §16–§17, ADR-AGAP-006, ADR-AGAP-007, journeys AGAP-J11..J13.
+
+### A5. Questionnaire engine and discovery connectors
+
+- Declarative question graph + dependency-driven follow-ups; read-only discovery SPI (git, API registry, CMDB, BPM, EA) and the reuse score formula.
+- Source: ADR-AGAP-008, ADR-AGAP-010.
+
+### A6. SLAs, DORA targets and CMMI L4 method
+
+- Prod control plane 99.9%; rollback < 15 min; RPO 15 min / RTO 1 h; T-1 data by 06:00; DORA GA targets (on demand, lead time < 1 day, CFR < 10%, recovery < 1 h, reliability ≥ 99.5% of SLO windows); XmR limits = mean ± 2.66 × average moving range, Western Electric rules.
+- Source: MVP analysis §6, §7, §7.1, ADR-AGAP-011.
+
+### A7. Configuration dials and security
+
+- Model provider (local/cloud/hybrid), fine-tune level 1–10, exception-handling level 1–10 with hard floors, stack profiles; Keycloak OIDC, OPA policies, vault-only secrets, gitleaks, SBOM, SLSA.
+- Source: vision §12, §14.
+
+### A8. Red Bank parity and delivery model
+
+- 79 Red Bank capabilities → AGAP requirements: 0 dropped, 6 deferred with reason, 10 superseded; new lifecycle requirements AGAP-NR-001..016; ratchet gates, cumulative regression, public CI.
+- Source: `docs/architecture/redbank-parity-matrix.md`, MVP analysis §9–§10.
