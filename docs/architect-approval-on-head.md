@@ -7,7 +7,7 @@ commit never counts, so every new push needs fresh verdicts.
 
 Give a verdict as a PR review or PR comment containing exactly one line:
 
-```
+```text
 [<role>] VERDICT: <APPROVE|REQUEST_CHANGES|REJECT> head=<full 40-character head SHA>
 ```
 
