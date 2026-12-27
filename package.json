@@ -10,7 +10,7 @@
     "check:gherkin": "node tools/check-gherkin.mjs tests/journeys/features"
   },
   "devDependencies": {
-    "@cucumber/gherkin": "43.1.0",
+    "@cucumber/gherkin": "43.1.2",
     "@cucumber/messages": "35.0.0"
   }
 }
