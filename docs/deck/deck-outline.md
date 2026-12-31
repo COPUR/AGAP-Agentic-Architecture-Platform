@@ -1,6 +1,6 @@
 # AGAP deck outline: "From an idea to a product that runs itself, safely"
 
-Version 2 (6 Dec 2026, after Ali's 19:45 product-lifecycle requirements). Rendered later as an HTML deck from this file.
+Version 2 (6 Dec 2026, after the owner's 19:45 product-lifecycle requirements). Rendered later as an HTML deck from this file.
 
 **Audience, in order:** executives (CIO, COO, CRO), product owners, then architects and engineering leads (appendix). **Story:** one product owner, *Leyla*, takes a new payments product from a questionnaire to a dashboard to a monitored rollout and into maintenance. Every slide answers "what does the user see, what does AGAP do for her, why it is safe". **Language:** plain words, no acronyms on main slides without a one-line explanation; technical terms live in the appendix.
 

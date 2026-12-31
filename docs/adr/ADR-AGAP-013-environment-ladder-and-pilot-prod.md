@@ -1,14 +1,14 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45)
 ---
 
 # ADR-AGAP-013: Environment ladder Test → Staging → Pilot Prod → common Prod with user-chosen destinations and rollout strategies
 
 ## Context
 
-Ali named the rollout path Test, Staging, Pilot Prod and common Prod, with destinations and rollout strategies configured by the user. Earlier drafts used Integration → Staging → Production.
+Owner named the rollout path Test, Staging, Pilot Prod and common Prod, with destinations and rollout strategies configured by the user. Earlier drafts used Integration → Staging → Production.
 
 ## Decision
 

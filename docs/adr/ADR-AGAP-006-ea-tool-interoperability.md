@@ -1,14 +1,14 @@
 ---
 status: accepted (draft MVP; amended 6 Dec 2026 20:08–20:11)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33; scope from Ali 18:24, amended 20:08–20:11 brand-agnostic installable adapters)
+decision-makers: Engineering Lead (delegated by the owner, EL-33; scope from the owner 18:24, amended 20:08–20:11 brand-agnostic installable adapters)
 ---
 
 # ADR-AGAP-006: EA tool interoperability via ArchiMate OEF + BPMN 2.0 and an EaConnector plugin SPI
 
 ## Context
 
-AGAP must interoperate with whatever EA repository the client already uses, including a custom in-house repository. Every tool has its own metamodel and API; point-to-point mappings would explode. Named products are examples only, not a delivery order (Ali 20:08–20:11). Install, isolation and the Adapter Boundary are in ADR-AGAP-015.
+AGAP must interoperate with whatever EA repository the client already uses, including a custom in-house repository. Every tool has its own metamodel and API; point-to-point mappings would explode. Named products are examples only, not a delivery order (the owner 20:08–20:11). Install, isolation and the Adapter Boundary are in ADR-AGAP-015.
 
 ## Decision
 

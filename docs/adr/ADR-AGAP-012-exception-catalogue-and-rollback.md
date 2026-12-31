@@ -1,14 +1,14 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45)
 ---
 
 # ADR-AGAP-012: Per-product exception catalogue with automatic checkpoint rollback and best-effort salvage
 
 ## Context
 
-Ali: AGAP should offer an exception list per product; if any exception occurs in the pipeline, checkpoints roll back to save best effort. Red Bank's recover() only re-runs a crashed step and has no compensation.
+Owner: AGAP should offer an exception list per product; if any exception occurs in the pipeline, checkpoints roll back to save best effort. Red Bank's recover() only re-runs a crashed step and has no compensation.
 
 ## Decision
 

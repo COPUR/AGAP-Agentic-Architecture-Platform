@@ -1,12 +1,12 @@
 # AGAP – Enterprise Grade Agentic Architecture Platform
 
-Vision and architecture, Draft v0.1 (EL-33, 6 Dec 2026, Engineering Lead for Ali Çopur). Status: draft for the AGAP chief; decisions recorded in `agap/adr/`.
+Vision and architecture, Draft v0.1 (EL-33, 6 Dec 2026, Engineering Lead for the owner). Status: draft for the AGAP chief; decisions recorded in `agap/adr/`.
 
 ## Index
 
 0. North star: TOGAF-to-DORA lifecycle, ADM mapping, closed loop (§0) · 1. Context and goals (§1) · 2. Capability map (§2) · 3. C4 context (§3) · 4. C4 containers (§4) · 5. Choreography + Temporal, per-feature checkpoints, HITL rollback (§5) · 6. Input pipelines (§6) · 7. Outputs (§7) · 8. Environment promotion (§8) · 9. CoE telemetry, EA traceability, CDC, CMDB (§9) · 10. Developer portal registrar (§10) · 11. Reporting (§11) · 12. Configuration model (§12) · 13. Technology choices with versions (§13) · 14. Security and compliance architecture (§14) · 15. Reuse from Red Bank (§15) · 16. EA tool connector layer (§16) · 17. BPM repositories and CMDB T-1 ingestion (§17) · 18. Product lifecycle & user journey: PRE-SEAT, BDAT, product definition, discovery & reuse, environments, dashboard, exception catalogue, orchestrator hierarchy, CMMI L4 quantitative management and formal appraisal readiness (§18) · 19. Adapter Fabric and Adapter Boundary (§19)
 
-## 0. North star (Ali, 6 Dec 2026 18:26)
+## 0. North star (the owner, 6 Dec 2026 18:26)
 
 **AGAP is a TOGAF-to-DORA, AI-driven, product-driven lifecycle platform with autonomy across implementation, production roll-out and maintenance.** It starts at the TOGAF ADM (architecture intent, capabilities, decisions), turns decisions into a product backlog (Kaneo in our operation; Jira/ADO for clients), builds and deploys through HITL-gated environments, runs and observes the product, maintains it with bounded autonomy (self-healing, dependency updates, drift remediation) governed by the exception-handling level 1–10, and feeds everything back into ADM Phase H. Success is measured by the **DORA four keys plus reliability** (delivery performance) and by evidence for **EU DORA, Regulation (EU) 2022/2554** obligations (ICT risk management, incident reporting, resilience testing, ICT third-party risk).
 
@@ -387,7 +387,7 @@ Zero-trust ingress (OIDC + DPoP, prompt guard, PII sanitiser – reused from Red
 
 See `agap/analysis/redbank-deep-dive.md` §3 for the reuse/adapt/drop table. In short: cognitive core, grounding, tiered provider, cache, cost ledger, approval contract, Slack verifier, DPoP/prompt guard/sanitizer, kill switch ideas, domain policy/generator and console concepts are carried over; the file-backed runtime and the Kafka REST bus are replaced.
 
-## 16. EA tool connector layer (Ali, 18:24)
+## 16. EA tool connector layer (the owner, 18:24)
 
 **Goal.** AGAP's architecture model (capabilities, applications, data objects, technology, processes, requirements, decisions) must interoperate bidirectionally with the client's EA repository, whatever tool it is. AGAP does not replace the EA tool; it keeps it current from delivery and runtime facts and consumes its target-state decisions (ADM phases A–F).
 
@@ -445,7 +445,7 @@ Exact type names differ per tenant configuration; each plugin's `metamodelMap()`
 | Commercial BPM or CMDB suites | vendor REST, bulk export, change feed or CDC | native, BPMN, or a documented export | Same rule; T-1 cadence in §17 |
 | Custom in-house repository | whatever the tenant implements against the port and SDK | as declared in the manifest | First-class; must pass conformance |
 
-## 17. BPM repositories and CMDB with T-1 freshness (Ali, 18:24)
+## 17. BPM repositories and CMDB with T-1 freshness (the owner, 18:24)
 
 **Sources.**
 
@@ -462,9 +462,9 @@ Exact type names differ per tenant configuration; each plugin's `metamodelMap()`
 
 **BPM → choreography.** `Ingest_BPM_Repository` maps a BPMN process to an AGAP choreography proposal: pools/lanes → bounded contexts/actors, message flows → Kafka CloudEvents (AsyncAPI 3.0 spec generated), service/user tasks → agent activities or HITL tasks, exclusive/parallel gateways → Temporal decision/fan-out, timer/boundary events → Temporal timers/compensation handlers, compensation events → saga steps. The proposal (AsyncAPI + Temporal workflow skeleton + Gherkin scenarios per path) goes to HITL review before any code is generated; once approved it feeds `Feature_Increment`.
 
-**T-1 SLA** (also in MVP analysis §6): snapshot for business date D-1 available and reconciled by **06:00 tenant local time** (e.g. 06:00 Dubai) on day D on ≥ 99% of days per month; staleness alert when the current snapshot is older than **26 h** or not landed by **06:30**; CDC delta lag p95 < 15 min where supported; drift report published by 07:00.
+**T-1 SLA** (also in MVP analysis §6): snapshot for business date D-1 available and reconciled by **06:00 tenant local time** (e.g. 06:00) on day D on ≥ 99% of days per month; staleness alert when the current snapshot is older than **26 h** or not landed by **06:30**; CDC delta lag p95 < 15 min where supported; drift report published by 07:00.
 
-## 18. Product lifecycle & user journey (Ali, 6 Dec 2026 19:45)
+## 18. Product lifecycle & user journey (the owner, 6 Dec 2026 19:45)
 
 **What AGAP is, in one sentence.** AGAP = the Red Bank agentive architecture platform **plus** the delivery operating model that runs it: chief orchestrator agents per product, squads of specialist agents (Business, Data, Application, Technology, CI/CD-DevSecOps), a traceable backlog, file-based orders and ratchet gates (journey test first, keep-or-revert). It takes one product from an empty page to running software in **Test → Staging → Pilot Prod → common Prod**, then maintains it and keeps it at **EU DORA compliance with CMMI Level 4 (Quantitatively Managed)** process maturity.
 
@@ -595,13 +595,13 @@ CMMI Level 4 ("Quantitatively Managed") means the process is managed with **quan
 
 **SPC method.** For each metric AGAP computes a PPB after ≥ 20 data points (releases, weeks or incidents) and plots an **XmR (individuals and moving range) chart**: centre line = mean, UCL/LCL = mean ± 2.66 × average moving range (bounded at 0 where negative). Special-cause signals use the Western Electric rules (one point beyond 3σ; 2 of 3 beyond 2σ on one side; 8 in a row on one side). A signal raises `agap.process.special-cause`, opens a CAPA card, and is shown on the dashboard; baselines are recomputed only after a deliberate process change (recorded as an ADR), so a degraded process cannot quietly reset its own limits. Process performance models (e.g. predicted lead time from increment size and HITL wait) are added in MVP-4.
 
-#### 18.9.1 Formal external CMMI appraisal (Ali, 20:08; ADR-AGAP-011 amended)
+#### 18.9.1 Formal external CMMI appraisal (the owner, 20:08; ADR-AGAP-011 amended)
 
 AGAP will be taken through a **formal external CMMI appraisal at maturity level 4**, using the CMMI model and official appraisal method current at the time of the appraisal (ISACA / CMMI Institute; as of this writing CMMI V3.x and the Benchmark Appraisal, or their successors). AGAP does not itself issue a CMMI rating.
 
 **Appraisal-readiness workstream.** An evidence repository maps each item to the practice areas in scope. Objective evidence is collected automatically from telemetry, the traceable backlog and git (rules classify; an LLM may only suggest a mapping). A gap analysis reports coverage and missing artefact types. A mock appraisal walks the pack and turns findings into CAPA cards. A time-boxed, read-only `appraiser` role can view and export only the evidence pack and process metrics (no secrets, source or personal data); access is audited; an immutable snapshot can be exported.
 
-**Timing.** Capture starts in earlier MVPs (events from MVP-0/1 are retained and tagged) so a history exists by appraisal time. Repository in MVP-2; measurement evidence linked in MVP-3; gap analysis in MVP-4; **readiness, mock appraisal and appraiser access in MVP-5**. Internal "in quantitative control" is an input to readiness, not a substitute for the formal rating. Booking an appraiser and paying fees need Ali's approval when a date is set.
+**Timing.** Capture starts in earlier MVPs (events from MVP-0/1 are retained and tagged) so a history exists by appraisal time. Repository in MVP-2; measurement evidence linked in MVP-3; gap analysis in MVP-4; **readiness, mock appraisal and appraiser access in MVP-5**. Internal "in quantitative control" is an input to readiness, not a substitute for the formal rating. Booking an appraiser and paying fees need the owner's approval when a date is set.
 
 ### 18.10 Operating model carried from the Engineering Lead structure
 
@@ -614,7 +614,7 @@ AGAP will be taken through a **formal external CMMI appraisal at maturity level 
 | Cumulative regression | Each MVP/release keeps earlier journeys green; regression manifest per release |
 | Budget and economics (pillar metadata, model routing) | Cost ledger + routing policy per orchestrator; dashboard costs |
 
-## 19. Adapter Fabric and Adapter Boundary (Ali, 20:08–20:11)
+## 19. Adapter Fabric and Adapter Boundary (the owner, 20:08–20:11)
 
 **Brand-agnostic, installable, isolated.** Adapters for code hosts, API registries, CMDB, BPM, EA tools, ITSM, LLM providers and deploy targets are **installed** into AGAP (ADR-AGAP-015). A tenant can add a commercial brand or a custom in-house component without changing the core. Named products anywhere in these docs are examples, not a delivery order.
 

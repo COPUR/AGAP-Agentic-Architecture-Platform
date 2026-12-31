@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45)
 ---
 
 # ADR-AGAP-009: Chief orchestrator per product, sub-orchestrators per subproduct, tiered shared memory

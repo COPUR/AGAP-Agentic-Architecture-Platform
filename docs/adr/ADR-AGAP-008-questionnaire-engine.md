@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45)
 ---
 
 # ADR-AGAP-008: PRE-SEAT and BDAT questionnaires as a declarative question graph with dependency-driven follow-ups

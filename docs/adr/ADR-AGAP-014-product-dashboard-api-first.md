@@ -1,14 +1,14 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45)
 ---
 
 # ADR-AGAP-014: One user-friendly product dashboard, API-first, on the AGAP console
 
 ## Context
 
-Users provide input sets, monitor the AI-driven SDLC and configure environments, rollout, DORA metrics, phase events, feature sets, release dates and costs. Ali asked for it to be user friendly. Backstage is the developer portal (ADR-AGAP-005) but not a product-owner surface.
+Users provide input sets, monitor the AI-driven SDLC and configure environments, rollout, DORA metrics, phase events, feature sets, release dates and costs. Owner asked for it to be user friendly. Backstage is the developer portal (ADR-AGAP-005) but not a product-owner surface.
 
 ## Decision
 

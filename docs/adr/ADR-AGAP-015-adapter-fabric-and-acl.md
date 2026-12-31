@@ -1,14 +1,14 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 20:08 brand-agnostic, 20:10 installable adapters, 20:11 abstraction layer)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 20:08 brand-agnostic, 20:10 installable adapters, 20:11 abstraction layer)
 ---
 
 # ADR-AGAP-015: Installable Adapter Fabric and Adapter Boundary (anti-corruption layer)
 
 ## Context
 
-Discovery, EA, CMDB, BPM, ITSM, model providers and deploy targets must accept any vendor or a custom in-house component, without a vendor-first order (Ali 20:08, 20:10). The platform must stay stable when an adapter is wrong, slow or crashed (Ali 20:11): there must be an abstraction layer between the component and the core.
+Discovery, EA, CMDB, BPM, ITSM, model providers and deploy targets must accept any vendor or a custom in-house component, without a vendor-first order (the owner 20:08, 20:10). The platform must stay stable when an adapter is wrong, slow or crashed (the owner 20:11): there must be an abstraction layer between the component and the core.
 
 Earlier ADRs introduced per-domain SPIs (ADR-AGAP-004 model providers, ADR-AGAP-006 EaConnector, ADR-AGAP-010 DiscoveryConnector, ADR-AGAP-007 ingestion). Those SPIs remain the *canonical ports*. This ADR adds the **installable fabric** they all plug into and the **Adapter Boundary** that protects the core. Vendor-first rollout lists in ADR-AGAP-006 and ADR-AGAP-010 are superseded.
 
