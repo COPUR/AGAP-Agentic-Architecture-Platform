@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33)
+decision-makers: Engineering Lead (delegated by the owner, EL-33)
 consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 ---
 
@@ -9,7 +9,7 @@ consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 
 ## Context
 
-Ali asked for choreography between features and contexts. Red Bank publishes through a Kafka REST proxy (`packages/shared-core/src/adapters/events/kafka_rest_bus.ts`) with polled consumers, no schema registry, no outbox.
+Owner asked for choreography between features and contexts. Red Bank publishes through a Kafka REST proxy (`packages/shared-core/src/adapters/events/kafka_rest_bus.ts`) with polled consumers, no schema registry, no outbox.
 
 ## Decision
 

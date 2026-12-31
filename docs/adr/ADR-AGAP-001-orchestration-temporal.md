@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33)
+decision-makers: Engineering Lead (delegated by the owner, EL-33)
 consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 ---
 

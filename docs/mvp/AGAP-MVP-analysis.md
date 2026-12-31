@@ -10,7 +10,7 @@ Draft v0.1 (EL-33, 6 Dec 2026). Companion to `AGAP-vision-and-architecture.md`. 
 
 North star: AGAP is a **TOGAF-to-DORA, AI-driven, product-driven lifecycle platform** with autonomy across implementation, production roll-out and maintenance. Each rung closes more of the loop ADM decision → backlog → build → HITL deploy per environment → run/observe → maintenance autonomy → Phase H.
 
-Re-slotted 6 Dec 2026 19:45 (Ali's product-lifecycle requirements, vision §18): the user journey PRE-SEAT → BDAT → product definition → discovery & reuse → design → build → Test → Staging → Pilot Prod → common Prod → maintain is delivered left to right across the rungs. MVP-0 stays small: only a minimal PRE-SEAT v0 is added.
+Re-slotted 6 Dec 2026 19:45 (the owner's product-lifecycle requirements, vision §18): the user journey PRE-SEAT → BDAT → product definition → discovery & reuse → design → build → Test → Staging → Pilot Prod → common Prod → maintain is delivered left to right across the rungs. MVP-0 stays small: only a minimal PRE-SEAT v0 is added.
 
 | MVP | Name | Outcome (user-visible) | Journeys (metric) | Effort | Kind |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Re-slotted 6 Dec 2026 19:45 (Ali's product-lifecycle requirements, vision §18):
 
 MVP-2 is now formally split into 2a and 2b (the 89-pt rung would have tripped the budget gate). Parity rows marked "MVP 2" land in 2a when they are discovery/EA/CMDB/BPM items and in 2b otherwise; numbers 0–5 in the parity matrix are unchanged.
 
-Red Bank feature parity (Ali 18:24): every Red Bank capability maps to AGAP-RB-001..079 with its landing MVP in `redbank-parity-matrix.md`; an MVP is not done while a row assigned to it lacks a covering test.
+Red Bank feature parity (the owner 18:24): every Red Bank capability maps to AGAP-RB-001..079 with its landing MVP in `redbank-parity-matrix.md`; an MVP is not done while a row assigned to it lacks a covering test.
 Cumulative regression applies from MVP-1: every MVP keeps all earlier journeys, unit, contract, smoke and P0 suites green with a `regression/MVP-n.manifest`.
 
 ## 2. Feature sets per MVP (MoSCoW)
@@ -121,7 +121,7 @@ Must: multi-tenancy (namespaces, Temporal namespaces, Kafka ACL per tenant) (13)
 
 ## 5. Assumptions and dependencies
 
-Assumptions: A1 public GitHub repo with GitHub-hosted ubuntu-latest CI (free for public repos); A2 synthetic data only until MVP-2; A3 Keycloak stands in for corporate IdP; A4 one AGAP chief (Gemini in Antigravity) with architect/coder/reviewer sub-agents; A5 no paid APIs (Figma free tier personal token for PoT-5 only with Ali's consent; ServiceNow PDI developer instance is free).
+Assumptions: A1 public GitHub repo with GitHub-hosted ubuntu-latest CI (free for public repos); A2 synthetic data only until MVP-2; A3 Keycloak stands in for corporate IdP; A4 one AGAP chief (Gemini in Antigravity) with architect/coder/reviewer sub-agents; A5 no paid APIs (Figma free tier personal token for PoT-5 only with the owner's consent; ServiceNow PDI developer instance is free).
 Dependencies: D1 Red Bank shared-core/security-lib code (Apache-2.0 compatible licensing to confirm – same owner); D2 Kaneo AGAP project + agap-agent account; D3 Docker on the developer laptop within the 8 GB cap; D4 PLT family for shared CI templates; D5 GPU host for vLLM (MVP-4, optional).
 
 ## 6. SLAs / SLOs per environment
@@ -198,9 +198,9 @@ Compliance mapping (to be validated by the client's compliance function; AGAP pr
 - **GUARDRAILS (100%):** unit + contract tests, CI required checks, gitleaks, coverage ≥ 85%, Twelve-Factor (no hardcoded host/port/secret), Temporal replay tests, axe (serious = 0) on console pages.
 - **HELDOUT (never shown to the coder while iterating):** see `agap/features/heldout-ideas.md` (8 items).
 - **ROUNDS:** cap 20, stop after 8 straight discards; budget 40 pts ≈ 1,800 steps (cap 2,000; FS-0.10 deck is cut first if the two-thirds checkpoint is not green).
-- **Lock step (proposed, not done yet):** after Ali's chief reviews the features, the Lead freezes `tests/journeys/features/*.feature`, `chmod 444`, writes `shasum -a 256` lines to `.eval.sha256`; BDAT writes step defs red on baseline; then steps and fixtures are hashed too.
+- **Lock step (proposed, not done yet):** after the owner's chief reviews the features, the Lead freezes `tests/journeys/features/*.feature`, `chmod 444`, writes `shasum -a 256` lines to `.eval.sha256`; BDAT writes step defs red on baseline; then steps and fixtures are hashed too.
 
-## 10. New product-lifecycle requirements (Ali, 6 Dec 2026 19:45) → MVP and journey
+## 10. New product-lifecycle requirements (the owner, 6 Dec 2026 19:45) → MVP and journey
 
 | Req | Requirement | MVP | Journey |
 |---|---|---|---|

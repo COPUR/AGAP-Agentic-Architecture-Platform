@@ -1,11 +1,11 @@
 # Red Bank deep dive for AGAP (EL-33)
 
-Source: `COPUR/redbank-agentive-framework` @ `884d1268` (v2.4.0, last commit 29 Sep 2026 13:48 +03:00 = 14:48 Dubai). TypeScript 6 monorepo, Node >= 22, npm workspaces, Zod 3, Node built-in test runner (314 tests), 315 files, ~26.4k lines in `apps/`, `packages/`, `deploy/`.
+Source: `COPUR/redbank-agentive-framework` @ `884d1268` (v2.4.0, last commit 29 Sep 2026 13:48 +03:00 = 14:48). TypeScript 6 monorepo, Node >= 22, npm workspaces, Zod 3, Node built-in test runner (314 tests), 315 files, ~26.4k lines in `apps/`, `packages/`, `deploy/`.
 Read-only shallow clone; nothing was pushed. Sibling repos read for reuse: `redbank-agentive-enterprise-architecture` (@84fd8b6, docs/PRD/pptx, 1,357 files incl. node_modules), `X_Bank-Agentive-Architecture-Framework` (@c8f641a, Java 21, Spring Boot 3.2.3), `AgentiveArchitectureFW_v3` (@434c38c, Java 21, Temporal Java SDK 1.22.3), `EA-Agentive-Platform-v3` (@7fc1cde, Java 26, Spring Boot 4.1.0, Temporal SDK 1.22.3), `OPF_Agentive_Platform_V4` (@fb93a56, layered Java + MCP server + sandbox + OTel).
 
 ## 0. Executive summary
 
-Red Bank is the strongest reusable asset in the COPUR portfolio for AGAP's cognitive core and human console. Its weak spots are exactly the things Ali asked AGAP to add:
+Red Bank is the strongest reusable asset in the COPUR portfolio for AGAP's cognitive core and human console. Its weak spots are exactly the things the owner asked AGAP to add:
 
 1. **Temporal is not real.** `apps/temporal-orchestrator` is an *interim, file-backed* runtime that mimics the Temporal model (`workflow.ts` header; `docs/IMPLEMENTATION_STATUS.md` row "Durable workflows with HITL suspension" = 🟡). The Java siblings use the real Temporal SDK but only as a toy (`CognitiveWorkflowImpl.java`: one `Workflow.await` on a boolean).
 2. **No rollback or compensation.** `runtime.ts` `recover()` only re-runs the in-flight step of a workflow left RUNNING by a crash (line ~126). There is no saga, no checkpoint, no "undo feature N", no versioned migration of running instances.
@@ -112,4 +112,4 @@ Per-feature checkpoints with HITL-approved rollback (saga), real Temporal, chore
 
 ## 6. Parity
 
-Ali (18:24) made Red Bank feature parity mandatory: every capability above is traced in `agap/docs/redbank-parity-matrix.md` (79 rows → AGAP-RB-001..079, 0 dropped, 6 deferred with reason). "Superseded" means the requirement stays and a stronger implementation meets it.
+Owner (18:24) made Red Bank feature parity mandatory: every capability above is traced in `agap/docs/redbank-parity-matrix.md` (79 rows → AGAP-RB-001..079, 0 dropped, 6 deferred with reason). "Superseded" means the requirement stays and a stronger implementation meets it.

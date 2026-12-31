@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP; amended 6 Dec 2026 20:10–20:11)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33)
+decision-makers: Engineering Lead (delegated by the owner, EL-33)
 consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 ---
 
@@ -9,7 +9,7 @@ consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 
 ## Context
 
-Ali requires "local LLM or cloud vendor models" as a configuration. Red Bank already has an OpenAI-compatible adapter with tiers, engine profiles (vLLM/SGLang), circuit breaker and an off-by-default cloud escalation tier.
+Owner requires "local LLM or cloud vendor models" as a configuration. Red Bank already has an OpenAI-compatible adapter with tiers, engine profiles (vLLM/SGLang), circuit breaker and an off-by-default cloud escalation tier.
 
 ## Decision
 

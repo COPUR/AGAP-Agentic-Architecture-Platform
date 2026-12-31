@@ -1,16 +1,16 @@
 ---
 status: accepted (draft MVP; amended 6 Dec 2026 20:08–20:11)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur; scope from Ali 19:45, amended 20:08–20:11)
+decision-makers: Engineering Lead (delegated by the owner; scope from the owner 19:45, amended 20:08–20:11)
 ---
 
 # ADR-AGAP-010: Brand-agnostic discovery ports on the Adapter Fabric, with reuse-before-build scoring
 
 ## Context
 
-Ali: AGAP must discover the user's codebase over git repos, CMDB, process and API repositories to prevent unnecessary costs. Building what already exists is the most expensive failure mode.
+Owner: AGAP must discover the user's codebase over git repos, CMDB, process and API repositories to prevent unnecessary costs. Building what already exists is the most expensive failure mode.
 
-On 6 Dec 2026 20:08–20:11 Ali required discovery to be **brand agnostic**, with **installable** vendor or custom adapters and an abstraction layer so the core stays stable. The installable fabric, registry, SDK, conformance gate, sandbox and Adapter Boundary are defined in ADR-AGAP-015. This ADR keeps the discovery-specific decisions (kinds, reuse score, read-only rule).
+On 6 Dec 2026 20:08–20:11 the owner required discovery to be **brand agnostic**, with **installable** vendor or custom adapters and an abstraction layer so the core stays stable. The installable fabric, registry, SDK, conformance gate, sandbox and Adapter Boundary are defined in ADR-AGAP-015. This ADR keeps the discovery-specific decisions (kinds, reuse score, read-only rule).
 
 ## Decision
 

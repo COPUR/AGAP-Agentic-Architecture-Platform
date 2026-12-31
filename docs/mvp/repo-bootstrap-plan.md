@@ -1,6 +1,6 @@
 # AGAP repository bootstrap plan
 
-Decision (ADR-AGAP-005; Ali 18:12): public repo **`COPUR/AGAP-Agentic-Architecture-Platform`**, Apache-2.0, default branch `main`, one PR per milestone, never merged by the Lead without the normal gates.
+Decision (ADR-AGAP-005; the owner 18:12): public repo **`COPUR/AGAP-Agentic-Architecture-Platform`**, Apache-2.0, default branch `main`, one PR per milestone, never merged by the Lead without the normal gates.
 
 ## Public-repo hygiene (hard rules)
 

@@ -1,7 +1,7 @@
 ---
 status: accepted (draft MVP)
 date: 2026-12-06
-decision-makers: Engineering Lead (delegated by Ali Çopur, EL-33)
+decision-makers: Engineering Lead (delegated by the owner, EL-33)
 consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 ---
 
@@ -9,7 +9,7 @@ consulted: Red Bank deep dive (agap/analysis/redbank-deep-dive.md)
 
 ## Context
 
-Operation default is Java 21 unless an ADR says otherwise. The most valuable reusable code (Red Bank cognitive core, security lib, console, 314 tests) is TypeScript. Ali made the AGAP repo public (18:12, 6 Dec 2026).
+Operation default is Java 21 unless an ADR says otherwise. The most valuable reusable code (Red Bank cognitive core, security lib, console, 314 tests) is TypeScript. Owner made the AGAP repo public (18:12, 6 Dec 2026).
 
 ## Decision
 
